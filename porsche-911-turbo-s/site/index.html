@@ -136,7 +136,7 @@
   <div class="brr"><p class="br" data-t="bridge"></p><a class="b line" id="art" target="_blank" rel="noopener" data-t="bl"></a></div>
   <p data-t="legal"></p>
   <p class="small"><span data-t="credit"></span>: <a href="https://sketchfab.com/3d-models/porsche-911-with-interior-877b1bc1739f4a2bb65d62fd7ffd9f75" rel="noopener" target="_blank">Porsche 911 with interior</a>, <a href="https://sketchfab.com/n.brizitskaya" rel="noopener" target="_blank">n.brizitskaya</a>, <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>. <a id="src" rel="noopener" target="_blank"></a>.</p>
-  <div class="lang" id="lang"></div>
+  <div class="lang" id="lang"></div><claude-share></claude-share>
 </footer>
 
 <button class="chat" type="button" data-go="purchase" id="chat"><span data-t="offer"></span></button>
@@ -159,5 +159,6 @@
 <script src="i/kadry.js"></script>
 <script src="reel.js"></script>
 <script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 """Готовит кадры для сайта: png -> webp, пачки кадров, i/kadry.js. Запуск: python3 pak.py"""
-import os,json,base64,sys,subprocess; from PIL import Image,ImageChops,ImageFilter; from concurrent.futures import ThreadPoolExecutor
+import os,json,base64,sys,subprocess; from PIL import Image,ImageChops,ImageFilter,ImageStat; from concurrent.futures import ThreadPoolExecutor
 S='/tmp/claude-0/s/494463264374/scratchpad/'; F=S+'f/'; T=S+'webp/'; O=S+'site/i/'; DO=[]; K={}
 def sv(src,dst,w,q):
     if os.path.exists(dst) and os.path.getmtime(dst)>os.path.getmtime(src): return
@@ -44,6 +44,11 @@ if os.path.exists(F+'cvet/okna.json'):
         x0,x1,y0,y1=M[v[0]][v[1]]
         try: im=Image.open(F+'cvet/'+f).convert('RGB'); X,Y=round(x0*W),round((1-y1)*H); b=Image.open(f'{F}cvet/{v[0]}-silver.png').convert('RGB').crop((X,Y,X+im.width,Y+im.height))
         except Exception as e: print(f,e); continue
-        d=ImageChops.difference(im,b); r,g,bb=d.split(); m=ImageChops.lighter(ImageChops.lighter(r,g),bb).point(lambda t:255 if t>13 else 0).filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.6))
-        e=Image.new('L',im.size,0); e.paste(255,(3,3,im.width-3,im.height-3)); m=ImageChops.multiply(m,e.filter(ImageFilter.GaussianBlur(1.5))); im.putalpha(m); im.save(f'{O}cvet/{f[:-4]}.webp','WEBP',quality=84,method=5); OK[f[:-4]]=[round(t,5) for t in(X/W,Y/H,im.width/W,im.height/H)]
+        B0=Image.open(f'{F}cvet/{v[0]}-silver.png').convert('RGB'); best=None   # Blender иногда сдвигает окно на пиксель: находим точное место
+        for dx in(-1,0,1):
+            for dy in(-1,0,1):
+                e=ImageStat.Stat(ImageChops.difference(im,B0.crop((X+dx,Y+dy,X+dx+im.width,Y+dy+im.height)))).mean; e=sum(e)
+                if best is None or e<best[0]: best=(e,X+dx,Y+dy)
+        _,X,Y=best; b=B0.crop((X,Y,X+im.width,Y+im.height)); d=ImageChops.difference(im,b); r,g,bb=d.split(); m=ImageChops.lighter(ImageChops.lighter(r,g),bb).point(lambda t:255 if t>16 else 0).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.6))
+        e=Image.new('L',im.size,0); e.paste(255,(3,3,im.width-3,round(im.height*(.85 if v[1]!='c' else 1))-3)); m=ImageChops.multiply(m,e.filter(ImageFilter.GaussianBlur(1.5))); im.putalpha(m); im.save(f'{O}cvet/{f[:-4]}.webp','WEBP',quality=84,method=5); OK[f[:-4]]=[round(t,5) for t in(X/W,Y/H,im.width/W,im.height/H)]
 K['okna']=OK; open(O+'kadry.js','w').write('window.KADRY='+json.dumps(K,separators=(',',':'))+';\n'); print({k:len(v['list']) for k,v in K.items() if 'list' in v},len(OK)); print(subprocess.run(f'du -sh {O}* | tr "\\n" " "',shell=True,capture_output=True,text=True).stdout)

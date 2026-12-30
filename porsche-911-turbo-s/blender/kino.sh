@@ -8,4 +8,4 @@ one(){ # буква ночных кадров, обрезка макро, имя
  ffmpeg -v error -y -i $3-all.mp4 -an -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart $O/$3.mp4
  ffmpeg -v error -y -i $3-all.mp4 -an -c:v libvpx-vp9 -crf 34 -b:v 0 -row-mt 1 -cpu-used 3 $O/$3.webm
  ffmpeg -v error -y -ss 1.6 -i $3-all.mp4 -frames:v 1 -quality 82 $O/$3.webp; }
-one a "scale=1280:720" noch 1280:720 & one p "crop=ih*9/16:ih,scale=720:1280" nochp 720:1280 & wait; ls -la $O
+[ -f a071.png ] && one a "scale=1280:720" noch 1280:720; [ -f p071.png ] && one p "crop=ih*9/16:ih,scale=720:1280" nochp 720:1280; ls -la $O

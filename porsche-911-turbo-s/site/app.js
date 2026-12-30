@@ -51,7 +51,7 @@ const pickCat=seg($('#cat'),T.cat,0,i=>{ cat=KEY[i]; sw($('#sw'),cat); if(cat===
 /* --- ленты --- */
 const krug=new Reel($('#c-krug'),'krug',{loop:true,cy:.44,onready:null}), srez=new Reel($('#c-srez'),'srez',{cy:.40,zoom:zoomCut,after:pins}), dver=new Reel($('#c-dver'),PORT&&KADRY.dverp?'dverp':'dver',{full:true,cy:.42,zoom:(f,a)=>a>1.3?{}:{k:1}}), road=new Reel($('#c-road'),PORT&&KADRY.dorogap?'dorogap':'doroga',{loop:true,full:true,keep:40,cy:.47});
 function zoomCut(f,a){ if(a>1.3) return {}; const k=ss(30,44,f)*(1-ss(56,64,f)), P=KADRY.srez.pts, i=Math.round(cl(f,0,69)); return k>0?{k:1+k*.95,x:mix(.46,mix(P.engine[i][0],P.pdk[i][0],.12),k)}:{}; }
-const PN={front:[17,23.5],shaft:[24,30.5],pdk:[32,40],engine:[42,55.5]}, PL={front:[120,-20],shaft:[86,-50],pdk:[150,-50],engine:[150,-40]};
+const PN={front:[17,30],pdk:[32,40],engine:[42,55.5]}, PL={front:[120,-20],shaft:[86,-50],pdk:[150,-50],engine:[150,-40]};
 $('#pins').innerHTML=Object.keys(PN).map(k=>`<span data-k="${k}" style="--l:${PL[k][0]};--k:${PL[k][1]}"><b>${T.pin[k]}</b></span>`).join('');
 function pins(g,f){ let lit=null; for(const e of $('#pins').children){ const k=e.dataset.k,[a,b]=PN[k],i=cl(f,0,69),i0=Math.floor(i),i1=Math.min(69,i0+1),P=KADRY.srez.pts[k],q=i-i0; const x=g.x+mix(P[i0][0],P[i1][0],q)*g.w,y=g.y+mix(P[i0][1],P[i1][1],q)*g.h; e.classList.toggle('on',f>=a&&f<=b&&x>16&&x<srez.vw-16); const lt=Math.max(104,srez.vh*(srez.vw<700?.135:.145)), on=e.classList.contains('on'); if(on)lit=[x,y]; e.style.setProperty('--l',Math.max(50,y-lt)); e.style.transform=`translate(${x}px,${y}px)`; if(srez.vw<700){ const w=e.firstChild.offsetWidth; e.style.setProperty('--k',-100*cl((w/2-Math.min(0,x-w/2-16)*-1+Math.max(0,x+w/2-srez.vw+16))/w)); } } const sp=$('#spot'); sp.classList.toggle('on',!!lit); if(lit){sp.style.setProperty('--x',lit[0]+'px');sp.style.setProperty('--y',lit[1]+'px')} }
 
@@ -62,7 +62,7 @@ function film(p){ const a=1-ss(.035,.085,p), on=a>0; if(kino._a!==a){ kino._a=a;
 
 /* --- прокрутка --- */
 const films=[{el:$('#overview'),r:krug,map:p=>(film(p),120*ss2(cl((p-.12)/.84)))},{el:$('#engineering'),r:srez,map:p=>69*cl((p-.02)/.92)},{el:$('#interior'),r:dver,map:p=>35*cl((p-.04)/.84)},{el:$('#dream'),r:{wake(){},sleep(){},set:dayAt},map:p=>p}];
-const CUT=[[.20,.27],[.46,.53],[.71,.79]]; function dayAt(p){ day.forEach((d,i)=>{ const o=i?ss(...CUT[i-1],p):1, z=i<3?ss(...CUT[i],p):0, vis=o>0&&z<1; if(d._o!==o||d._z!==z){ d._o=o; d._z=z; d.style.opacity=o; d.style.visibility=vis?'':'hidden' } if(vis&&!CALM){ const a=i?CUT[i-1][0]:0,b=i<3?CUT[i][1]:1; d.firstChild.style.transform=`scale(${(1.09-.09*cl((p-a)/(b-a))).toFixed(4)})` } }) }
+const CUT=[[.20,.27],[.46,.53],[.71,.79]]; function dayAt(p){ day.forEach((d,i)=>{ const o=i?ss(...CUT[i-1],p):1, z=i<3?ss(...CUT[i],p):0, vis=o>0&&z<1; if(d._o!==o||d._z!==z){ d._o=o; d._z=z; d.style.opacity=o; d.style.visibility=vis?'':'hidden' } if(vis&&!CALM){ const a=i?CUT[i-1][0]:0,b=i<3?CUT[i][1]:1; d.firstChild.style.transform=`scale(${((PORT&&i!==2?1.24:1)*(1.09-.09*cl((p-a)/(b-a)))).toFixed(4)})` } }) }
 function ss2(x){return mix(x,x*x*(3-2*x),.35)}
 films.forEach(f=>{f.p=f.t=0;f.caps=$$('[data-w]',f.el).map(e=>[e,...e.dataset.w.split(',').map(Number)])});
 let spin=0,spinV=0,held=false,vh=innerHeight,tops=[];
