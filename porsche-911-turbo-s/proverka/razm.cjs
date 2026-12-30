@@ -1,0 +1,9 @@
+// все размеры × языки: сдвиг вбок, вылезший текст, мелкие кнопки, ошибки. node razm.cjs url "w,h w,h" langs
+const {chromium}=require('playwright');const [,,url,sz,langs]=process.argv;
+(async()=>{const b=await chromium.launch();for(const s of sz.split(' '))for(const l of langs.split(',')){const [w,h]=s.split(',').map(Number);const p=await b.newPage({viewport:{width:w,height:h},hasTouch:w<1100,isMobile:w<1100});const E=new Set();p.on('pageerror',x=>E.add(String(x)));p.on('console',m=>m.type()==='error'&&!/404/.test(m.text())&&E.add(m.text().slice(0,90)));p.on('response',r=>r.status()>399&&E.add(r.url().split('/').pop()));
+await p.goto(url+'?lang='+l);await p.waitForTimeout(900);
+const R=await p.evaluate(async()=>{const H=document.documentElement.scrollHeight,o={shift:0,out:new Set(),small:new Set()};const vis=e=>{const c=getComputedStyle(e);return c.visibility!=='hidden'&&c.display!=='none'&&e.getClientRects().length};
+for(let y=0;y<H;y+=innerHeight*1.5){scrollTo(0,y);await new Promise(r=>setTimeout(r,60));o.shift=Math.max(o.shift,document.documentElement.scrollWidth-innerWidth,scrollX)}
+for(const e of document.querySelectorAll('h1,h2,h3,p,button,a,label,dt,dd,span')){if(!vis(e))continue;const r=e.getBoundingClientRect();const t=(e.textContent||'').trim().slice(0,24);if(!t||r.width<2)continue;if((r.right>innerWidth+1||r.left<-1)&&!e.closest('.reel,.big,[aria-hidden=true]'))o.out.add(e.tagName+':'+t+' '+Math.round(r.left)+'..'+Math.round(r.right));if(e.scrollWidth>e.clientWidth+2&&e.clientWidth>0&&/^(BUTTON|H2|H3)$/.test(e.tagName))o.out.add('тесно '+t);if(/^(BUTTON)$/.test(e.tagName)&&r.height<43)o.small.add(t+' '+Math.round(r.width)+'x'+Math.round(r.height))}
+return {shift:o.shift,out:[...o.out].slice(0,5),small:[...o.small].slice(0,6),screens:+(H/innerHeight).toFixed(1)}});
+console.log(s,l,JSON.stringify(R),[...E].slice(0,5).join(' | '));await p.close()}await b.close()})()

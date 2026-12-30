@@ -21,7 +21,7 @@ def paint(k):
     s=N.new('ShaderNodeVectorMath'); s.operation='SUBTRACT'; s.inputs[1].default_value=(.5,.5,.5); T.links.new(v.outputs['Color'],s.inputs[0]); sc=N.new('ShaderNodeVectorMath'); sc.operation='SCALE'; sc.inputs['Scale'].default_value=E('FLK',.02) if me>.1 else 0; T.links.new(s.outputs[0],sc.inputs[0]); g=N.new('ShaderNodeNewGeometry'); a=N.new('ShaderNodeVectorMath'); T.links.new(g.outputs['Normal'],a.inputs[0]); T.links.new(sc.outputs[0],a.inputs[1]); nn=N.new('ShaderNodeVectorMath'); nn.operation='NORMALIZE'; T.links.new(a.outputs[0],nn.inputs[0]); T.links.new(nn.outputs[0],b.inputs['Normal'])
 RIMS=dict(black=((.012,.0125,.014),.85,.24),silver=((.50,.51,.53),.95,.24),satin=((.16,.145,.125),.95,.34))
 CALS=dict(yellow=((.78,.50,.0),0.,.28),black=((.008,)*3,0.,.22),red=((.52,.006,.008),0.,.28))
-LEA=dict(bordeaux=((.062,.0035,.0065),(.034,.0028,.005),(.42,.40,.38)),black=((.014,.014,.015),(.012,.012,.013),(.34,.34,.36)),cognac=((.115,.040,.015),(.085,.031,.012),(.46,.42,.36)),chalk=((.42,.40,.365),(.34,.325,.30),(.10,.10,.10)))
+LEA=dict(bordeaux=((.062,.0035,.0065),(.034,.0028,.005),(.42,.40,.38)),black=((.014,.014,.015),(.012,.012,.013),(.34,.34,.36)),cognac=((.074,.030,.0145),(.054,.0225,.0115),(.46,.42,.36)),chalk=((.42,.40,.365),(.34,.325,.30),(.10,.10,.10)))
 def rims(k): mk('rim_black',*RIMS[k])
 def cal(k): c,m,r=CALS[k]; mk('brakes',c,m,r,Coat_Weight=.6)
 def leather(k):

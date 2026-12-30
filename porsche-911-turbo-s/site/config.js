@@ -3,7 +3,7 @@
    Цена: впишите PRICE, например '€ 240 000'. Пусто = «цена по запросу». */
 window.CFG={
   CONTACT:'https://t.me/itsart_md', TG:'itsart_md', PRICE:'',
-  LINK:'__LINK__', // адрес страницы для «Скопировать ссылку», когда сайт открыт внутри другой страницы
+  LINK:'https://claude.ai/artifact/GvY1m41qaxpVpV2Gex8jVn', // адрес страницы для «Скопировать ссылку», когда сайт открыт внутри другой страницы
   // Официальные данные Porsche, 911 Turbo S Coupé, поколение 992 (2020–2024)
   SPEC:{ps:650,kw:478,nm:800,ccm:3745,top:330,v100:2.7,v160:5.8,v200:8.9,front:1840,rear:1900,fuel:'11.1'},
   SOURCE:'https://media.porsche.com/mediakit/911-turbo-s/downloads/fact-sheet-911-turbo-s.pdf',
@@ -47,7 +47,7 @@ en:{
   mh:'Make it yours.', mp:'From here on the car wears it.', col:{silver:'Silver',black:'Black',white:'White',red:'Red',blue:'Blue',grey:'Grey',green:'Green'},
   v:['Front','Back','Inside','Turn it'], save:'Save as my goal', share:'Copy link', copied:'Link copied',
   mnote:'Colours are approximate and are not official Porsche names.',
-  rh:'Imagine this every morning.', rp:'You switch on the light and it is there.', rb:'Save as my goal',
+  rh:'Imagine this every morning.', rp:'You switch on the light and it is there.', rb:'Save as wallpaper', req:'Request this car',
   sh:'My goal', sp:'Choose the year. You get a wallpaper for your phone and a link to this exact car.', sy:'I will drive it in', sg:'', sd:'Download wallpaper', sk:'Kept on this device', wall:'My 911 Turbo S',
   back:'Your {col} 911 is waiting. Goal: {y}.', open:'Open',
   fh:'Your 911 Turbo S.', price:'Price on request', fp:'Say how to reach you. Your choice goes into the message.', who:'This is a sample website and the car is not for sale. Art, who made the page, reads the messages.',
@@ -93,7 +93,7 @@ ru:{
   mh:'Соберите свою.', mp:'Дальше она будет вашего цвета.', col:{silver:'Серебристая',black:'Чёрная',white:'Белая',red:'Красная',blue:'Синяя',grey:'Серая',green:'Зелёная'},
   v:['Спереди','Сзади','Внутри','Повернуть'], save:'Сохранить как мечту', share:'Скопировать ссылку', copied:'Ссылка скопирована',
   mnote:'Цвета приблизительные, это не официальные названия Porsche.',
-  rh:'Представьте её в своём гараже.', rp:'Утро. Вы включаете свет, а она на месте.', rb:'Сохранить как мечту',
+  rh:'Представьте её в своём гараже.', rp:'Утро. Вы включаете свет, а она на месте.', rb:'Сохранить на обои', req:'Оставить заявку',
   sh:'Моя мечта', sp:'Выберите год. Получите обои на телефон и ссылку именно на эту машину.', sy:'Сяду за руль в', sg:'году', sd:'Скачать обои', sk:'Сохранено на этом устройстве', wall:'Моя 911 Turbo S',
   back:'{col} 911 ждёт вас. Мечта на {y} год.', open:'Открыть',
   fh:'Ваша 911 Turbo S.', price:'Цена по запросу', fp:'Напишите, как с вами связаться. Ваш выбор попадёт в сообщение.', who:'Это пример сайта, машина не продаётся. Сообщение прочитает Арт, он сделал эту страницу.',
@@ -139,7 +139,7 @@ ro:{
   mh:'Fă-o a ta.', mp:'De aici înainte o vezi în culoarea ta.', col:{silver:'Argintie',black:'Neagră',white:'Albă',red:'Roșie',blue:'Albastră',grey:'Gri',green:'Verde'},
   v:['Față','Spate','Interior','Rotește'], save:'Salvează ca vis', share:'Copiază linkul', copied:'Link copiat',
   mnote:'Culorile sunt aproximative, nu sunt denumiri oficiale Porsche.',
-  rh:'Vezi-o în garajul tău.', rp:'Dimineața aprinzi lumina și ea e acolo.', rb:'Salvează ca vis',
+  rh:'Vezi-o în garajul tău.', rp:'Dimineața aprinzi lumina și ea e acolo.', rb:'Salvează ca fundal', req:'Cere o ofertă',
   sh:'Visul meu', sp:'Alege anul. Primești un wallpaper pentru telefon și un link exact către mașina asta.', sy:'O conduc în', sg:'', sd:'Descarcă wallpaper', sk:'Salvat pe acest dispozitiv', wall:'911 Turbo S a mea',
   back:'911 {col} te așteaptă. Visul pentru {y}.', open:'Deschide',
   fh:'911 Turbo S a ta.', price:'Preț la cerere', fp:'Scrie cum te putem contacta. Alegerea ta ajunge în mesaj.', who:'Acesta e un site-exemplu, mașina nu se vinde. Mesajele le citește Art, cel care a făcut pagina.',

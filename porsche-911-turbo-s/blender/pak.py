@@ -1,11 +1,16 @@
 """Готовит кадры для сайта: png -> webp, пачки кадров, i/kadry.js. Запуск: python3 pak.py"""
 import os,json,base64,sys,subprocess; from PIL import Image,ImageChops,ImageFilter,ImageStat; from concurrent.futures import ThreadPoolExecutor
-S='/tmp/claude-0/s/494463264374/scratchpad/'; F=S+'f/'; T=S+'webp/'; O=S+'site/i/'; DO=[]; K={}
+S='/tmp/claude-0/s/494463264374/scratchpad/'; F=S+'f/'; T=S+'webp2/'; O=S+'site/i/'; K={}; from ton import ton,ves; ST=os.path.getmtime(S+'b/ton.py'); TN=('krug','srez','dver','dverp','st','cvet'); WV={}
+def wcv(k):
+    if k not in WV: WV[k]=ves(Image.open(f'{F}cvet/{k}-silver.png').convert('RGB'))
+    return WV[k]
 def sv(src,dst,w,q):
-    if os.path.exists(dst) and os.path.getmtime(dst)>os.path.getmtime(src): return
+    if os.path.exists(dst) and os.path.getmtime(dst)>max(os.path.getmtime(src),ST if src[len(F):].split('/')[0] in TN else 0): return
     os.makedirs(os.path.dirname(dst),exist_ok=True)
     try: im=Image.open(src).convert('RGB')
     except Exception: return
+    d=src[len(F):].split('/'); v=d[-1][:-4].split('-')
+    if d[0] in TN: im=ton(im,wcv(v[0]) if d[0]=='cvet' and v[0] in('front','rear') else None)
     if im.width!=w: im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
     im.save(dst,'WEBP',quality=q,method=5)
 def sq(n,tot,pat,big,small,q,**x):
@@ -50,5 +55,5 @@ if os.path.exists(F+'cvet/okna.json'):
                 e=ImageStat.Stat(ImageChops.difference(im,B0.crop((X+dx,Y+dy,X+dx+im.width,Y+dy+im.height)))).mean; e=sum(e)
                 if best is None or e<best[0]: best=(e,X+dx,Y+dy)
         _,X,Y=best; b=B0.crop((X,Y,X+im.width,Y+im.height)); d=ImageChops.difference(im,b); r,g,bb=d.split(); m=ImageChops.lighter(ImageChops.lighter(r,g),bb).point(lambda t:255 if t>16 else 0).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.6))
-        e=Image.new('L',im.size,0); e.paste(255,(3,3,im.width-3,round(im.height*(.85 if v[1]!='c' else 1))-3)); m=ImageChops.multiply(m,e.filter(ImageFilter.GaussianBlur(1.5))); im.putalpha(m); im.save(f'{O}cvet/{f[:-4]}.webp','WEBP',quality=84,method=5); OK[f[:-4]]=[round(t,5) for t in(X/W,Y/H,im.width/W,im.height/H)]
+        e=Image.new('L',im.size,0); e.paste(255,(3,3,im.width-3,round(im.height*(.85 if v[1]!='c' else 1))-3)); m=ImageChops.multiply(m,e.filter(ImageFilter.GaussianBlur(1.5))); im=ton(im,wcv(v[0])[Y:Y+im.height,X:X+im.width]); im.putalpha(m); im.save(f'{O}cvet/{f[:-4]}.webp','WEBP',quality=84,method=5); OK[f[:-4]]=[round(t,5) for t in(X/W,Y/H,im.width/W,im.height/H)]
 K['okna']=OK; open(O+'kadry.js','w').write('window.KADRY='+json.dumps(K,separators=(',',':'))+';\n'); print({k:len(v['list']) for k,v in K.items() if 'list' in v},len(OK)); print(subprocess.run(f'du -sh {O}* | tr "\\n" " "',shell=True,capture_output=True,text=True).stdout)

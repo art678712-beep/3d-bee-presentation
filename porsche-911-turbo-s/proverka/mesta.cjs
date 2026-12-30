@@ -1,0 +1,4 @@
+// снимки в точках ленты: node mesta.cjs url out w h id:p,id:p...
+const {chromium}=require('playwright');const [,,url,out,w,h,list]=process.argv;
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:+w,height:+h},hasTouch:+w<800,isMobile:+w<800});const E=[];p.on('pageerror',x=>E.push(String(x)));p.on('response',r=>r.status()>399&&E.push(r.url().split('/').slice(3).join('/')));await p.goto(url);await p.waitForTimeout(1500);let i=0;
+for(const q of list.split(',')){const [id,k]=q.split(':');await p.evaluate(([id,k])=>{const e=document.getElementById(id);scrollTo(0,e.getBoundingClientRect().top+scrollY+k*(e.offsetHeight-innerHeight))},[id,+k]);await p.waitForTimeout(1900);await p.screenshot({path:`${out}-${String(i++).padStart(2,'0')}.jpg`,type:'jpeg',quality:85})}console.log([...new Set(E)]);await b.close()})()

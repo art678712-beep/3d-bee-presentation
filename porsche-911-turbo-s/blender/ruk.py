@@ -6,7 +6,7 @@ if os.environ.get('CHTO','ruk')=='ruk':
     area('dash',(-.35,0,1.12),(.6,0,.72),.3,1.2,E('DSH',7),(1.,.86,.74))
     for pr in('','p'):
         r.resolution_x,r.resolution_y=(E('W',1600),E('H',900)) if not pr else (E('H',900),E('W',1600)); cam.sensor_fit='HORIZONTAL' if pr else 'AUTO'; look((-.32,.36,1.02),(2.,.29,.93 if not pr else .90),20 if not pr else 23)
-        for c in LEA:
+        for c in ([os.environ['CL']] if 'CL' in os.environ else LEA):
             f=f'{OUT}/mech/ruk{pr}-{c}.png'
             if not os.path.exists(f): leather(c); go(f)
 else:
