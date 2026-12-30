@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>911 Turbo S. Look closer, sit inside, make it yours</title>
+<meta name="claude:search" content="Interactive presentation of the Porsche 911 Turbo S Coupé, an unofficial concept. It opens on a film of a night mountain road, then the car turns with the scroll or a finger, the body opens along a glowing line to show the engine, the door opens and the camera sits behind the wheel. A visitor chooses colour, wheels, brakes and leather, sees that car in a garage, on a mountain road and in an evening city, saves a picture and sends a request.">
+<meta name="description" content="An interactive look at the Porsche 911 Turbo S Coupé: turn it, open it up, take the seat, choose your colour.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23050505%27/%3E%3Cpath d=%27M4 21c4-1 6-7 12-7 5 0 8 3 12 5%27 fill=%27none%27 stroke=%27%23f5f5f5%27 stroke-width=%272.4%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/ar-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#overview" data-t="skip"></a>
+<header class="bar" id="bar">
+  <a class="mark" href="#overview">911 Turbo S<small data-t="uno"></small></a>
+  <nav id="nav" aria-label="Menu"></nav>
+  <button class="b line offer" type="button" data-go="purchase" data-t="offer"></button>
+  <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="sheet-menu"><i></i><i></i></button>
+  <span class="prog" id="prog" aria-hidden="true"></span>
+</header>
+
+<main>
+<section class="film" id="overview" style="--h:620">
+  <div class="pin">
+    <canvas id="c-krug" role="img" aria-label="Porsche 911 Turbo S"></canvas>
+    <div class="kino" id="kino"><video id="kv" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></div>
+    <div class="cap hero" data-w="-1,.055"><h1 data-t="h1"></h1><p data-t="lead"></p></div>
+    <p class="hint" data-w="-1,.045"><span id="hint"></span><i aria-hidden="true"></i></p>
+    <div class="cap" data-w=".19,.31"><h2 data-t="c1.0"></h2><p data-t="c1.1"></p></div>
+    <div class="cap" data-w=".345,.44"><h2 data-t="c2.0"></h2><p data-t="c2.1"></p></div>
+    <div class="cap" data-w=".47,.57"><h2 data-t="c3.0"></h2><p data-t="c3.1"></p></div>
+    <div class="cap" data-w=".66,.88"><h2 data-t="c4.0"></h2><p data-t="c4.1"></p><button class="b line" type="button" data-free data-t="free"></button></div>
+  </div>
+</section>
+
+<section class="det" id="exterior">
+  <h2 class="big" data-t="dh"></h2>
+  <figure class="d1"><div class="ph"><img data-i="fara" alt=""></div><figcaption><b data-t="d1.0"></b><span data-t="d1.1"></span></figcaption></figure>
+  <figure class="d2"><div class="ph"><img data-i="koleso" alt=""></div><figcaption><b data-t="d2.0"></b><span data-t="d2.1"></span></figcaption></figure>
+  <figure class="d3"><div class="ph"><img data-i="vozduh" alt=""></div><figcaption><b data-t="d3.0"></b><span data-t="d3.1"></span></figcaption></figure>
+  <figure class="d4"><div class="ph"><img data-i="krylo" alt=""></div><figcaption><b data-t="d4.0"></b><span data-t="d4.1"></span></figcaption></figure>
+  <figure class="d5"><div class="ph"><img data-i="korma" alt=""></div><figcaption><b data-t="d5.0"></b><span data-t="d5.1"></span></figcaption></figure>
+</section>
+
+<section class="line-s" id="line" aria-labelledby="ln"><p id="ln" class="ln"><span data-t="ln.0"></span></p><p class="ln2" data-t="ln.1"></p></section>
+
+<section class="film" id="engineering" style="--h:520">
+  <div class="pin">
+    <canvas id="c-srez" role="img" aria-label=""></canvas>
+    <div class="spot" id="spot" aria-hidden="true"></div>
+    <div class="pins" id="pins" aria-hidden="true"></div>
+    <div class="cap" data-w=".02,.19"><h2 data-t="e1.0"></h2><p data-t="e1.1"></p></div>
+    <div class="cap" data-w=".27,.41"><h2 data-t="e2.0"></h2><p data-t="e2.1"></p></div>
+    <div class="cap" data-w=".45,.55"><h2 data-t="e3.0"></h2><p data-t="e3.1"></p></div>
+    <div class="cap" data-w=".60,.80"><h2 data-t="e4.0"></h2><p data-t="e4.1"></p></div>
+    <div class="cap" data-w=".90,2"><h2 data-t="e5.0"></h2><p data-t="e5.1"></p></div>
+    <p class="note" data-w=".22,.86" data-t="enote"></p>
+  </div>
+</section>
+
+<section class="drive" id="performance">
+  <canvas id="c-road" role="img" aria-label=""></canvas>
+  <div class="dr-top"><h2 class="big" data-t="ph"></h2><p id="dr-p" data-t="pp"></p></div>
+  <div class="dr-ui">
+    <div class="speed" aria-live="off"><b id="spd">0</b><span data-t="kmh"></span></div>
+    <div class="clock"><b id="clk">0.0</b><span data-t="sec"></span></div>
+    <div class="track" aria-hidden="true"><i id="trk"></i><u style="left:50%"><s>100</s></u><u style="left:80%"><s>160</s></u><u style="left:100%"><s>200</s></u></div>
+    <button class="pedal" type="button" id="pedal"><i aria-hidden="true"></i><span data-t="pedal"></span></button>
+  </div>
+</section>
+<section class="nums" aria-label="Data"><dl id="nums"></dl><p class="small" data-t="psrc"></p><div class="snd" id="snd" hidden><button class="b line" type="button" id="eng" data-t="eng"></button><p class="small" id="eng-c"></p></div></section>
+
+<section class="film" id="interior" style="--h:360">
+  <div class="pin">
+    <canvas id="c-dver" role="img" aria-label=""></canvas>
+    <div class="cap up" data-w=".03,.38"><h2 data-t="i1.0"></h2><p data-t="i1.1"></p></div>
+    <div class="cap" data-w=".88,2"><h2 data-t="i2.0"></h2><p data-t="i2.1"></p></div>
+  </div>
+</section>
+<section class="craft">
+  <h2 class="big" data-t="gh"></h2>
+  <figure class="g1"><div class="ph"><img data-i="shov" alt=""></div><figcaption><b data-t="g1.0"></b><span data-t="g1.1"></span></figcaption></figure>
+  <figure class="g2"><div class="ph"><img data-i="pdk" alt=""></div><figcaption><b data-t="g2.0"></b><span data-t="g2.1"></span></figcaption></figure>
+  <figure class="g3"><div class="ph"><img data-i="siden" alt=""></div><figcaption><b data-t="g3.0"></b><span data-t="g3.1"></span></figcaption></figure>
+  <figure class="g4"><div class="ph"><img data-i="salon" alt=""></div><figcaption><b data-t="g4.0"></b></figcaption></figure>
+</section>
+
+<section class="make" id="configure">
+  <div class="mk-h"><h2 class="big" data-t="mh"></h2><div class="seg views" id="views" role="group"></div></div>
+  <div class="stage" id="stage"><img class="a" alt=""><img class="b2" alt=""></div>
+  <div class="mk-ui">
+    <div class="opt">
+      <div class="seg" id="cat" role="radiogroup"></div>
+      <div class="sw" id="sw" role="radiogroup"></div>
+      <p class="cname" id="cname" aria-live="polite"></p>
+    </div>
+    <div class="acts"><button class="b full" type="button" data-go="dream" data-t="next"></button><button class="b line" type="button" id="pict" data-t="pict"></button><button class="b line" type="button" id="share" data-t="share"></button></div>
+    <p class="small" data-t="mnote"></p>
+  </div>
+</section>
+
+<section class="film dream" id="dream" style="--h:460">
+  <div class="pin" id="day">
+    <div class="sc" data-s="garage"><img alt=""></div><div class="sc" data-s="gora"><img alt=""></div><div class="sc" data-s="ruk"><img alt=""></div><div class="sc" data-s="city"><img alt=""></div>
+    <div class="cap up" data-w="-1,.20"><h2 class="big" data-t="day.0.0"></h2><p id="gr-p"></p></div>
+    <div class="cap up" data-w=".27,.46"><h2 data-t="day.1.0"></h2><p data-t="day.1.1"></p></div>
+    <div class="cap up" data-w=".53,.71"><h2 data-t="day.2.0"></h2><p data-t="day.2.1"></p></div>
+    <div class="cap up" data-w=".79,2"><h2 data-t="day.3.0"></h2><p data-t="day.3.1"></p><button class="b full" type="button" data-save data-t="rb"></button></div>
+  </div>
+</section>
+
+<section class="buy" id="purchase">
+  <div class="by-l"><h2 class="big" data-t="fh"></h2>
+    <div class="mine"><img id="mine" alt=""><div><b id="m-name"></b><span id="m-cfg"></span><span id="m-price"></span><button type="button" class="t" data-go="configure" data-t="edit"></button></div></div>
+    <p class="who" data-t="who"></p>
+    <p data-t="fp"></p>
+    <button class="t" type="button" id="spec" data-t="spec"></button>
+  </div>
+  <form id="form" novalidate>
+    <div class="seg" id="want" role="radiogroup"></div>
+    <label><span data-t="name"></span><input id="f-name" name="name" autocomplete="name" enterkeyhint="next"></label>
+    <div class="two"><label><span data-t="phone"></span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
+    <label><span data-t="mail"></span><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next"></label></div>
+    <fieldset><legend data-t="by"></legend><div class="seg" id="ways" role="radiogroup"></div></fieldset>
+    <label><span><span data-t="msg"></span> <em data-t="opt"></em></span><textarea id="f-msg" name="msg" rows="3"></textarea></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="b full" type="submit" data-t="send"></button>
+    <div class="after" id="after" hidden><p data-t="sent"></p><a class="b full" id="tg" target="_blank" rel="noopener" data-t="tgo"></a><p class="small" id="nosent"></p><button class="b line" type="button" id="copyt" data-t="copy"></button></div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div class="brr"><p class="br" data-t="bridge"></p><a class="b line" id="art" target="_blank" rel="noopener" data-t="bl"></a></div>
+  <p data-t="legal"></p>
+  <p class="small"><span data-t="credit"></span>: <a href="https://sketchfab.com/3d-models/porsche-911-with-interior-877b1bc1739f4a2bb65d62fd7ffd9f75" rel="noopener" target="_blank">Porsche 911 with interior</a>, <a href="https://sketchfab.com/n.brizitskaya" rel="noopener" target="_blank">n.brizitskaya</a>, <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>. <a id="src" rel="noopener" target="_blank"></a>.</p>
+  <div class="lang" id="lang"></div>
+</footer>
+
+<button class="chat" type="button" data-go="purchase" id="chat"><span data-t="offer"></span></button>
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet-menu" role="dialog" aria-modal="true" hidden><i class="grab"></i><nav id="nav2"></nav><button class="b full" type="button" data-go="purchase" data-t="offer"></button><div class="lang"></div></div>
+<div class="sheet wide" id="sheet-goal" role="dialog" aria-modal="true" aria-labelledby="gh2" hidden><i class="grab"></i>
+  <div class="goal"><div class="wl"><canvas id="wall" width="1080" height="1920" role="img" aria-label=""></canvas><img id="wimg" alt="" hidden></div>
+  <div><h2 id="gh2" data-t="sh"></h2><p data-t="sp"></p>
+    <label class="yr"><span data-t="sy"></span> <b id="yv"></b> <span data-t="sg"></span><input type="range" id="year" step="1"></label>
+    <button class="b full" type="button" id="dl" data-t="sd"></button><button class="b line" type="button" id="share2" data-t="share"></button><p class="small" id="hold" data-t="hold" hidden></p><p class="small" data-t="sk"></p><button class="t" type="button" data-shut data-t="close"></button></div></div>
+</div>
+<div class="sheet wide" id="sheet-pic" role="dialog" aria-modal="true" hidden><i class="grab"></i><img id="simg" alt=""><p class="small" data-t="hold"></p><button class="t" type="button" data-shut data-t="close"></button></div>
+<div class="free" id="free" role="dialog" aria-modal="true" hidden>
+  <canvas id="c3d"></canvas><p class="load" id="load" data-t="loading"></p>
+  <button class="b line x" type="button" data-freeoff data-t="close"></button>
+  <div class="fr-ui"><div class="seg" id="fr-v"></div><button class="b line" type="button" id="fr-d" data-t="door"></button><div class="sw" id="fr-c"></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="config.js"></script>
+<script src="i/kadry.js"></script>
+<script src="reel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
