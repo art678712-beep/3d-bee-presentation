@@ -61,7 +61,7 @@ def tool(t):
 hw,ht,hs=find('01-wide'),find('01-tall') or find('01-wide'),find('01-short')
 SHORT=f'<source media="(max-width:899px) and (min-aspect-ratio:1/2)" srcset="{hs}">' if hs else ''
 HERO=f'<picture>{SHORT}<source media="(max-width:899px)" srcset="{ht}"><img src="{hw}" alt="Black Enpec cordless drill" fetchpriority="high"></picture><div class="gap"></div>' if hw else '<div class="slot" lang="ru"><b>Место для фото 1</b><span>Фото ляжет на весь экран. В рамке будет сама дрель.</span></div>'
-SET=photo('Three Enpec tools on a workbench','Шуруповёрт, пила и дрель вместе на верстаке, широкий кадр','wide')
+SET=photo('Three Enpec tools side by side','Шуруповёрт, пила и дрель вместе, широкий кадр','wide')
 BODY=''.join(tool(t) for t in T)
 CARDS=''.join(f'<li>{photo("Enpec "+n.lower(),ru.capitalize()+" целиком, светлый фон","sq")}<h3>{e(n)}</h3><p>{"<br>".join(map(e,s))}</p></li>' for n,ru,s in MORE)
 page=f'''<!DOCTYPE html>
