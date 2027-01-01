@@ -21,7 +21,7 @@ i{display:inline-block;font-size:var(--s);font-weight:700;letter-spacing:0;line-
 .slot{flex:1;display:grid;align-content:center;justify-items:center;gap:8px;padding:24px;text-align:center;border:2px dashed #85857f;border-radius:4px;color:var(--soft);font-size:var(--s)}.slot b{font-size:var(--m);color:var(--ink)}.slot span{max-width:22em}
 .in{position:relative;margin-top:32px}.in p{margin-top:12px;max-width:19em}.in .call{width:100%;margin-top:24px}
 /* photos and their numbered places */
-.ph{background:var(--ground);border-radius:4px;overflow:hidden;aspect-ratio:4/5}.ph.wide{border-radius:0;aspect-ratio:390/472}.ph.sq,.ph.case{aspect-ratio:1}
+.ph{background:var(--ground);border-radius:4px;overflow:hidden;aspect-ratio:4/5}.ph.wide{border-radius:0;aspect-ratio:390/472}.ph.sq,.ph.case{aspect-ratio:1}.set .ph{aspect-ratio:16/9}
 .empty{display:grid;place-items:center;text-align:center;padding:16px;color:var(--soft);font-size:var(--s);line-height:1.35}.empty b{display:block;color:var(--ink);margin-bottom:4px}.empty span{display:block;max-width:20em}
 .head p{margin-top:12px;max-width:34em;color:var(--soft)}
 .set{padding-top:var(--gap)}.set .ph,.tool>.ph{margin-top:32px}

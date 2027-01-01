@@ -41,15 +41,17 @@ rows=lambda k:''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a,b in k)
 def tool(t):
     i,n=t['id'],e(t['name']); ru=t['ru'].capitalize()
     work=photo(f"{t['name']} at work",f"{ru} в работе: {t['work']}",'wide')
-    vs=''.join(f'<li id="{i}-{k}">{photo(f"{t["name"]}, {a.lower()} view",f"{ru}, "+(t["close"] if a=="Close" else RU[a]))}<p>{e(c)}</p></li>' for k,(a,c) in enumerate(t['views']))
-    tabs=''.join(f'<button type="button" data-k="{k}" aria-pressed="{str(k==0).lower()}">{a}</button>' for k,(a,_) in enumerate(t['views']))
+    got=[(a,c,photo(f"{t['name']}, {a.lower()} view",f"{ru}, "+(t["close"] if a=="Close" else RU[a]))) for a,c in t['views']]
+    got=[g for g in got if 'empty' not in g[2]] or got   # a view without a picture waits off the page
+    vs=''.join(f'<li id="{i}-{k}">{p}<p>{e(c)}</p></li>' for k,(a,c,p) in enumerate(got))
+    tabs=''.join(f'<button type="button" data-k="{k}" aria-pressed="{str(k==0).lower()}">{a}</button>' for k,(a,_,_) in enumerate(got))
     case=photo(f"Open case with the {t['name'].lower()} and its kit",f"{ru}: открытый кейс сверху, все предметы комплекта на местах",'case')
     return f'''
 <section class="tool" id="{i}" aria-labelledby="{i}-h">
   <div class="wrap head"><h2 id="{i}-h">{n}</h2><p>{e(t['lead'])}</p></div>
   {work}
   <div class="wrap">
-    <div class="turn"><h3>From every side</h3><ul class="views" tabindex="0" aria-label="{n}: views">{vs}</ul><div class="tabs" role="group" aria-label="{n}: choose a view">{tabs}</div></div>
+    <div class="turn"><h3>{'From every side' if len(got)==5 else 'Take a closer look'}</h3><ul class="views" tabindex="0" aria-label="{n}: views">{vs}</ul><div class="tabs" role="group" aria-label="{n}: choose a view">{tabs}</div></div>
     <div class="kit">{case}<div><h3>In the case <i>Sample kit</i></h3><ul class="rows">{rows(t['kit'])}</ul><h3>Sold separately</h3><ul class="rows">{rows(t['sep'])}</ul></div></div>
     <div class="facts"><div><h3>Battery <i>Sample</i></h3><dl class="bat">{''.join(f'<div><dt>{a}</dt><dd>{e(b)}</dd></div>' for a,b in zip(('Voltage','Capacity','Full charge'),t['bat']))}</dl><h3>Good for</h3><ul class="use">{''.join(f'<li>{e(u)}</li>' for u in t['use'])}</ul></div>
       <div><h3>Specs <i>Sample</i></h3><table><tbody>{''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a,b in t['spec'])}</tbody></table></div></div>
@@ -87,7 +89,7 @@ page=f'''<!DOCTYPE html>
 {BODY}
 <section class="more" id="more" aria-labelledby="more-h"><div class="wrap"><div class="head"><h2 id="more-h">Seven more tools</h2><p>Five of them run on the same 18&nbsp;V battery as the drill. <i>Sample specs</i></p></div><ul class="grid">{CARDS}</ul></div></section>
 <section class="trust" aria-labelledby="trust-h"><div class="wrap"><div class="head"><h2 id="trust-h">Warranty, service, delivery</h2><p>Call us and ask about any of the three before you buy.</p></div>
-  <dl><div><dt>Warranty</dt><dd>How long it lasts and what it covers.</dd><dd class="todo">Enpec adds the term here</dd></div><div><dt>Service</dt><dd>Where the tool is repaired and how long it takes.</dd><dd class="todo">Enpec adds the address here</dd></div><div><dt>Delivery</dt><dd>Which countries, how many days, what it costs.</dd><dd class="todo">Enpec adds countries and prices here</dd></div></dl></div></section>
+  <dl><div><dt>Warranty</dt><dd>How long it lasts and what it covers.</dd><dd class="todo">Enpec adds the term here</dd></div><div><dt>Service</dt><dd>Where the tool is repaired and how long it takes.</dd><dd class="todo">Enpec adds the address here</dd></div><div><dt>Delivery</dt><dd>Which countries, how many days, what it costs.</dd><dd class="todo">Enpec adds countries here</dd></div></dl></div></section>
 <section class="end" id="call" aria-labelledby="end-h"><div class="wrap"><h2 id="end-h">Want more? Call us</h2><p>Tell us what you are building. We will say which tool fits and what it costs.</p><ul>{''.join(f'<li><a href="tel:{a}">{ICON}{b}</a></li>' for a,b in PH)}</ul></div></section>
 </main>
 <footer class="wrap"><span class="logo">Enpec</span><p>Sample site. Photos, specs and kits are examples until Enpec confirms them.</p></footer>
