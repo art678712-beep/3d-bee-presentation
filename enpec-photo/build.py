@@ -11,7 +11,10 @@ def find(n): return next((f'img/{n}.{x}' for x in('webp','jpg','jpeg','png') if 
 def photo(alt,need,cls='',lazy=True):
     """a picture, or its numbered place until the picture comes"""
     n=f'{len(LIST)+2:02d}'; LIST.append((n,need)); f=find(n)
-    if f: return f'<div class="ph {cls}"><img src="{f}" alt="{html.escape(alt)}"{" loading=lazy" if lazy else ""}></div>'
+    if f:
+        t=find(n+'-tall'); i=f'<img src="{f}" alt="{html.escape(alt)}"{" loading=lazy" if lazy else ""}>'
+        if t: i=f'<picture><source media="(max-width:899px)" srcset="{t}">{i}</picture>'
+        return f'<div class="ph {cls}">{i}</div>'
     return f'<div class="ph empty {cls}" lang="ru"><p><b>Фото {int(n)}</b><span>{need}</span></p></div>'
 T=[
  dict(id='driver',name='Screwdriver',ru='шуруповёрт',lead='Cordless impact driver. Drives long screws into solid timber.',
@@ -53,8 +56,9 @@ def tool(t):
     <div class="ask"><p>{e(t['ask'])}</p><div>{CALL}{NUM}</div></div>
   </div>
 </section>'''
-hw,ht=find('01-wide'),find('01-tall') or find('01-wide')
-HERO=f'<picture><source media="(max-width:899px)" srcset="{ht}"><img src="{hw}" alt="Black Enpec cordless drill" fetchpriority="high"></picture><div class="gap"></div>' if hw else '<div class="slot" lang="ru"><b>Место для фото 1</b><span>Фото ляжет на весь экран. В рамке будет сама дрель.</span></div>'
+hw,ht,hs=find('01-wide'),find('01-tall') or find('01-wide'),find('01-short')
+SHORT=f'<source media="(max-width:899px) and (min-aspect-ratio:1/2)" srcset="{hs}">' if hs else ''
+HERO=f'<picture>{SHORT}<source media="(max-width:899px)" srcset="{ht}"><img src="{hw}" alt="Black Enpec cordless drill" fetchpriority="high"></picture><div class="gap"></div>' if hw else '<div class="slot" lang="ru"><b>Место для фото 1</b><span>Фото ляжет на весь экран. В рамке будет сама дрель.</span></div>'
 SET=photo('Three Enpec tools on a workbench','Шуруповёрт, пила и дрель вместе на верстаке, широкий кадр','wide')
 BODY=''.join(tool(t) for t in T)
 CARDS=''.join(f'<li>{photo("Enpec "+n.lower(),ru.capitalize()+" целиком, светлый фон","sq")}<h3>{e(n)}</h3><p>{"<br>".join(map(e,s))}</p></li>' for n,ru,s in MORE)
@@ -86,11 +90,11 @@ page=f'''<!DOCTYPE html>
   <dl><div><dt>Warranty</dt><dd>How long it lasts and what it covers.</dd><dd class="todo">Enpec adds the term here</dd></div><div><dt>Service</dt><dd>Where the tool is repaired and how long it takes.</dd><dd class="todo">Enpec adds the address here</dd></div><div><dt>Delivery</dt><dd>Which countries, how many days, what it costs.</dd><dd class="todo">Enpec adds countries and prices here</dd></div></dl></div></section>
 <section class="end" id="call" aria-labelledby="end-h"><div class="wrap"><h2 id="end-h">Want more? Call us</h2><p>Tell us what you are building. We will say which tool fits and what it costs.</p><ul>{''.join(f'<li><a href="tel:{a}">{ICON}{b}</a></li>' for a,b in PH)}</ul></div></section>
 </main>
-<footer class="wrap"><span class="logo">Enpec</span><p>Sample site. Specs and kits are examples until Enpec confirms them.</p></footer>
+<footer class="wrap"><span class="logo">Enpec</span><p>Sample site. Photos, specs and kits are examples until Enpec confirms them.</p></footer>
 <aside class="bar" aria-label="Call Enpec">{CALL}</aside>
 <script src="site.js"></script>
 </body>
 </html>'''
 open(f'{H}/index.html','w').write(page)
-open(f'{H}/FOTO.md','w').write('# Какие фото нужны\n\nОдин и тот же чёрный инструмент на всех кадрах, светлый ровный фон, мягкая тень, без чужих логотипов. Ширина от 2000 px. Файл назвать номером: `02.jpg`.\n\n- **01-wide**: дрель целиком сбоку, широкий кадр, дрель справа, слева пусто\n- **01-tall**: та же дрель, высокий кадр для телефона, дрель сверху, снизу пусто\n'+''.join(f'- **{n}**: {t}\n' for n,t in LIST))
-print(len(LIST)+2,'photos wanted')
+open(f'{H}/FOTO.md','w').write('# Какие фото нужны\n\nОдин и тот же чёрный инструмент на всех кадрах, светлый ровный фон, мягкая тень, без чужих логотипов. Ширина от 2000 px. Файл назвать номером: `02.jpg`.\n\n- **01-wide**: дрель целиком сбоку, широкий кадр, дрель справа, слева пусто\n- **01-tall**: та же дрель, высокий кадр для телефона, дрель сверху, снизу пусто\n'+''.join(f'- **{n}**: {t}{" (сейчас стоит образец)" if find(n) else ""}\n' for n,t in LIST))
+print(sum(not find(n) for n,_ in LIST),'photos still missing')

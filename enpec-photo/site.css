@@ -17,7 +17,7 @@ i{display:inline-block;font-size:var(--s);font-weight:700;letter-spacing:0;line-
 .top{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--g) 0;background:var(--ground)}.top nav{display:none}
 /* first screen: the tool takes 90% of the width on a phone, 47% of the width and 59% of the height on a computer */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;padding:64px var(--g) calc(20px + env(safe-area-inset-bottom));background:var(--ground)}
-.hero picture img{position:absolute;inset:0}.gap{flex:1}
+.hero picture img{position:absolute;inset:0;object-position:50% 0}.gap{flex:1}
 .slot{flex:1;display:grid;align-content:center;justify-items:center;gap:8px;padding:24px;text-align:center;border:2px dashed #85857f;border-radius:4px;color:var(--soft);font-size:var(--s)}.slot b{font-size:var(--m);color:var(--ink)}.slot span{max-width:22em}
 .in{position:relative;margin-top:32px}.in p{margin-top:12px;max-width:19em}.in .call{width:100%;margin-top:24px}
 /* photos and their numbered places */
