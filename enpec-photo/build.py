@@ -25,7 +25,7 @@ T=[
   spec=[('Torque','180 Nm'),('Speed','0 to 2 800 rpm'),('Impacts','0 to 3 600 per min'),('Bit holder','1/4 inch hex'),('Motor','Brushless'),('Length','160 mm'),('Weight with battery','1.4 kg')],ask='Not sure it fits your job? Tell us what you are building.'),
  dict(id='saw',name='Circular saw',ru='циркулярная пила',lead='Cuts boards, sheets and rafters up to 57 mm thick.',
   views=[('Side','165 mm blade. The lower guard closes by itself after the cut.'),('Front','Set the angle from 0 to 50 degrees.'),('Top','A long flat base keeps the cut straight.'),('Back','The battery sits behind the handle.'),('Close','24 teeth for fast cuts in timber.')],close='диск и шкала угла крупно',
-  work='пилит доску на козлах, видны руки и опилки',use=['Rafters and beams','Plywood and OSB','Floor boards','Door trims'],
+  work='пилит доску на козлах, видны руки и опилки',use=['Rafters and joists','Plywood and OSB','Floor boards','Door trims'],
   kit=[('2 batteries','18 V, 4.0 Ah. Use one while the other charges'),('Charger','Full battery in 60 min'),('Blade, 24 teeth','On the saw. Fast cuts'),('Blade, 48 teeth','Clean edges'),('Side fence','For long straight strips'),('Dust adapter','Connects to a vacuum'),('Hex key','For changing the blade')],
   sep=[('5.0 Ah battery','A quarter more cuts per charge'),('Metal blade','40 teeth, for profiles and studs'),('Guide rail','For full sheets')],bat=('18 V','4.0 Ah','60 min'),
   spec=[('Blade','165 mm, 20 mm bore'),('Cut at 90°','57 mm'),('Cut at 45°','40 mm'),('Speed','5 000 rpm'),('Angle','0 to 50°'),('Motor','Brushless'),('Weight with battery','3.4 kg')],ask='Cutting something thicker? Call and tell us the size.'),
