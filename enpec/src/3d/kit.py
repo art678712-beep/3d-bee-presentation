@@ -22,8 +22,8 @@ def bitbox(items,name='bits',w=150,h=62):
         x=-w/2+14+(w-28)*i/(n-1); B=empty('b'); B.parent=R; f(B); B.location=(x*S,-3*S,0); B.rotation_euler=(0,math.radians(-90),0)
     return R
 def drills(): 
-    f=lambda r,L,m,t:(lambda B:drillbit(B,-L/2,r,L,m,tip=t)); return [f(1.5,46,'steel',None),f(2,52,'steel',None),f(2.5,56,'steel',None),f(3,60,'steel',None),f(2.5,56,'black',1),f(3,62,'black',1),f(4,68,'black',1),f(5,74,'black',1)]
-def drivers(n=8): return [(lambda B,i=i:hexbit(B,-25,50,m='steel' if i%3 else 'black')) for i in range(n)]
+    f=lambda r,L,m,t:(lambda B:drillbit(B,-L/2,r,L,m,tip=t)); return [f(1.5,46,'steel',None),f(2,52,'steel',None),f(2.5,56,'steel',None),f(3,60,'steel',None),f(2.5,56,'brass',1),f(3,62,'brass',1),f(4,68,'brass',1),f(5,74,'brass',1)]
+def drivers(n=8): return [(lambda B,i=i:hexbit(B,-25,50,m='steel')) for i in range(n)]
 def holder():
     R=empty('holder'); lathe([(-30,3),(-30,3.67),(-8,3.67),(-7,3)],'h',M('steel'),R,'x',seg=6); lathe([(-9,4),(-8,6.4),(26,6.4),(27.5,5.6),(27.5,3.4)],'h2',M('black'),R); lathe([(4,6.6),(5,7),(12,7),(13,6.6)],'h3',M('blue'),R); hexbit(R,18,34); return R
 def clip():
@@ -72,7 +72,7 @@ def tray(items,CW,CH):
     d=np.where(m,-edt(m),edt(~m)); d=gaussian_filter(d,2.2)-4.0                             # pocket outline grown by 4 mm
     g=Grid((-W/2,W/2-1),(-3,46),(-Hh/2,Hh/2-1),h); D=d[::-1].T[:,None,:].astype(np.float32); D=D[:g.shape[0],:,:g.shape[2]]
     f=smax(np.maximum(-g.Y,g.Y-44),-smax(D,g.Y-42,3),3); f=smax(f,g.box((0,20,0),(W/2-1.5,60,Hh/2-1.5),12),2)
-    smesh(g,f,'foam',mat('foam','#6b737b',.92,bump=.9,scale=34),R)
+    smesh(g,f,'foam',mat('foam','#a3a9ad',.92,bump=.9,scale=34),R)
     plate([(-W/2,-Hh/2),(W/2,-Hh/2),(W/2,Hh/2),(-W/2,Hh/2)],40,45,'floor',mat('floor','#1842b4',.8),R,'xz',.5)
     g=Grid((-CW/2-8,CW/2+8),(-34,66),(-CH/2-8,CH/2+8),2.0); o=smax(g.poly(ch([(-CW/2,-CH/2),(CW/2,-CH/2),(CW/2,CH/2),(-CW/2,CH/2)],3)[:],'xz') if 0 else g.box((0,20,0),(CW/2,48,CH/2),22),-28-g.Y,3); i=g.box((0,10,0),(CW/2-12,60,CH/2-12),14); s=smax(o,-smax(i,g.Y-47,2),3); lip=smax(np.abs(o+4)-1.2,np.abs(g.Y+28)-1.6,.5); s=smax(s,-lip,.8); smesh(g,s,'shell',M('dark'),R)
     for x in(-150,150): plate(ch([(x-22,-CH/2-9),(x+22,-CH/2-9),(x+22,-CH/2+9),(x-22,-CH/2+9)],1),-31,10,'latch',M('blue'),R,'xz',2.5)

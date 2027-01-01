@@ -45,6 +45,10 @@ def pistol(name,kind):
         screw(R,16,y*36.0-y*.9,-152)
     plate([(-14,-148),(8,-148),(8,-143.2),(-14,-143.2)],36.3,38.2,'clip',M('steel'),R,'xz',.5)
     battery(R,-96,-162,'4.0Ah' if drill or wr else '2.0Ah',54 if drill or wr else 40)
+    # back of the motor: a ring, a name and the charge of the pack, so the rear view says something
+    lathe([(rear-.6,23.4),(rear-2.0,23.0),(rear-2.0,21.2),(rear-.6,20.8)],'rring',M('blue'),R); text('Enpec',9.5,M('white'),R,(rear-1.55,0,.2),(math.pi/2,0,-math.pi/2),.12)
+    for a in(45,135,225,315): lathe([(rear-.8,2.6),(rear-1.9,2.6),(rear-2.0,2.2)],'rs',M('steel'),R,'x',(0,26.3*math.cos(math.radians(a)),26.3*math.sin(math.radians(a))),24)
+    text('18V',11,M('white'),R,(-96.3,0,-184),(math.pi/2,0,-math.pi/2),.12)
     if drill:
         lathe([(24,20),(24,31),(26,33.6),(47,33),(49,31)],'coll',M('rubber'),R,fn=lambda a,t,r:r-(1.3*max(0,math.cos(t*30))**2 if 27<a<47 else 0),seg=360,sub=6)
         lathe([(48.5,20),(48.5,30),(50,31),(62,29.5),(63.5,28)],'ring',M('dark'),R)
@@ -66,7 +70,7 @@ def pistol(name,kind):
         lathe([(105,16.6),(106,17),(108,17),(109,16.6)],'sockr',M('blue'),R)
     else:
         lathe([(18,20),(18,30),(20,32),(27,31.6),(28.5,30)],'bump',M('rubber'),R,sub=2)
-        lathe([(27,18),(27,29.4),(31,29.6),(46,26.5),(58,19.5),(66,15.5),(68,14),(68,8)],'case',M('cast'),R,sub=3)
+        lathe([(27,18),(27,29.2),(28,29.9)]+[(28+38*i/40,15.5+14.4*(.5+.5*math.cos(math.pi*(i/40)**1.25))) for i in range(1,41)]+[(68,14),(68,8)],'case',M('cast'),R,sub=1,seg=256)
         lathe([(60,10),(64,19.5),(67,19.3),(70,16),(71,14.2),(71,8)],'nose',M('rubber'),R,sub=2)
         lathe([(70,8),(70,10),(71,10.8),(83,10.8),(84,10),(84,5)],'colt',M('steel'),R,fn=lambda a,t,r:r-(.5*max(0,math.cos(t*20))**2 if 72.5<a<81.5 else 0),seg=240,sub=6)
         hexbit(R,82,46)

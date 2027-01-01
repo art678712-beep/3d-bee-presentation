@@ -12,7 +12,7 @@ def cam(loc,tgt,lens=85,ortho=None,up='Y'):
     if ortho: c.type='ORTHO'; c.ortho_scale=ortho
     o=link(bpy.data.objects.new('c',c)); o.location=loc; o.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat('-Z',up).to_euler(); bpy.context.scene.camera=o; return o
 def studio(k=1):
-    area((-6,-5,7),(0,0,0),5,4,900*k,(1,.985,.96)); area((7,2,3),(0,0,0),1.6,5,420*k,(.90,.95,1)); area((-1,7,5),(0,0,0),6,1.4,520*k,(1,1,1)); area((-6,-8,-2),(0,0,-.3),4,2.4,190*k)
+    area((-6,-5,7),(0,0,0),5,4,900*k,(1,.985,.96)); area((7,2,3),(0,0,0),1.6,5,420*k,(.90,.95,1)); area((-1,7,5),(0,0,0),6,1.4,520*k,(1,1,1)); area((-6,-8,-2),(0,0,-.3),4,2.4,190*k); area((2.5,-13,4),(0,0,0),7,5,380*k)
 def bounds(o):
     bpy.context.view_layer.update(); P=[c.matrix_world@Vector(v) for c in o.children_recursive if c.type in('MESH','FONT','CURVE') for v in c.bound_box]; return Vector([min(p[i] for p in P) for i in range(3)]),Vector([max(p[i] for p in P) for i in range(3)])
 def shot(path): bpy.context.scene.render.filepath=path; bpy.ops.render.render(write_still=True)

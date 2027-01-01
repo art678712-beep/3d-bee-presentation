@@ -24,7 +24,7 @@
   {
    "what": "mood",
    "src": "ref/NASTROENIE.md",
-   "take": "a real place and morning light on the first screen; page colours come from that picture"
+   "take": "a real place and morning light on the first screen"
   }
  ],
  "fonts": [
@@ -32,8 +32,7 @@
  ],
  "colors": {
   "main": "#17191c",
-  "accent": "#1842b4",
-  "spare": "#d9b98c"
+  "accent": "#1842b4"
  },
  "sizes": [
   16,

@@ -12,7 +12,7 @@ const scenes=[...document.querySelectorAll('.track')].map(el=>{
     const next=()=>{ if(k>=order.length)return; const i=order[k++], m=new Image(); m.onload=()=>{im[i]=m; S.drawn=-1; kick(); next()}; m.onerror=next; m.src=`img/${id}/${String(i).padStart(2,'0')}.webp` };
     for(let j=0;j<6;j++)next() };
   S.draw=()=>{ const f=Math.round(S.cur); let b=-1; for(let d=0;d<N&&b<0;d++){ if(im[f-d])b=f-d; else if(im[f+d])b=f+d } if(b<0||b===S.drawn)return; cx.drawImage(im[b],0,0,cv.width,cv.height); S.drawn=b; view.classList.add('ready') };
-  S.say=i=>{ if(i===S.step)return; S.step=i; caps.forEach(p=>p.classList.toggle('on',+p.dataset.i===i)); tabs.forEach(t=>{const on=+t.dataset.i===i; t.classList.toggle('on',on); t.setAttribute('aria-pressed',on); if(on&&innerWidth<900){const w=t.parentElement; w.scrollTo({left:t.offsetLeft-(w.clientWidth-t.offsetWidth)/2,behavior:'smooth'})}}) };
+  S.say=i=>{ if(i===S.step)return; S.step=i; caps.forEach(p=>p.classList.toggle('on',+p.dataset.i===i)); tabs.forEach(t=>{const on=+t.dataset.i===Math.max(1,i); t.classList.toggle('on',on); t.setAttribute('aria-pressed',on); if(on&&innerWidth<900){const w=t.parentElement; w.scrollTo({left:t.offsetLeft-(w.clientWidth-t.offsetWidth)/2,behavior:'smooth'})}}) };
   S.read=()=>{ if(calm)return; const r=el.getBoundingClientRect(), p=clamp(-r.top/(r.height-innerHeight),0,1); let k=0; while(k<AT.length-2&&p>AT[k+1])k++;
     // each view holds for a moment, then turns to the next one
     const u=clamp(((p-AT[k])/(AT[k+1]-AT[k])-.16)/.68,0,1); S.goal=STOPS[k]+(STOPS[k+1]-STOPS[k])*(k<4?ease(u):u); S.say(u>(k<4?.5:.3)?k+1:k) };

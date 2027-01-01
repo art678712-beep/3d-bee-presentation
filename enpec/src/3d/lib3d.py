@@ -96,14 +96,14 @@ def mat(name,col,rough=.4,metal=0,bump=0,scale=60,coat=0,var=.0,emit=0,aniso=0):
 BLUE='#1842b4'
 def M(k):
     return {'blue':lambda:mat('blue',BLUE,.36,bump=.10,scale=130,var=.05),
-     'rubber':lambda:mat('rubber','#1b1d20',.62,bump=.35,scale=95,var=.06),
+     'rubber':lambda:mat('rubber','#25282c',.58,bump=.16,scale=120,var=.04),
      'dark':lambda:mat('dark','#24272b',.42,bump=.10,scale=130,var=.05),
      'mid':lambda:mat('mid','#5b6167',.42,bump=.08,scale=130,var=.05),
      'light':lambda:mat('light','#c9ced2',.38,bump=.06,scale=130),
      'steel':lambda:mat('steel',(.62,.64,.66),.24,1,var=.08,aniso=.4),
      'alu':lambda:mat('alu',(.66,.68,.70),.36,1,bump=.10,scale=160,var=.08),
      'black':lambda:mat('black',(.035,.037,.042),.30,1,var=.08),
-     'cast':lambda:mat('cast',(.16,.165,.175),.46,1,bump=.45,scale=60,var=.08),
+     'cast':lambda:mat('cast',(.24,.25,.265),.42,1,bump=.10,scale=170,var=.03),
      'carb':lambda:mat('carb',(.30,.31,.33),.30,1),
      'brass':lambda:mat('brass',(.75,.55,.25),.28,1),
      'wood':lambda:mat('wood','#b98a55',.6),

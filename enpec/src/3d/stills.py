@@ -17,6 +17,6 @@ for n in N:
     Z=empty('z'); 
     TILT=n.startswith('batt') or n in('charger','nozzle','holesaw')
     if mode=='cards' or TILT: P.rotation_mode='QUATERNION'; from mathutils import Quaternion; P.rotation_quaternion=Quaternion((1,0,0),math.radians(18))@Quaternion((0,0,1),math.radians({'vacuum':-38,'chainsaw':-20,'grinder':-30}.get(n,-34)))
-    bpy.context.view_layer.update(); lo,hi=bounds(P); w=max(hi.x-lo.x,(hi.z-lo.z)*1.0); k=3.0/w; P.scale=(k,)*3; bpy.context.view_layer.update(); lo,hi=bounds(P); P.location=-(lo+hi)/2; P.location.y=0
-    y=(hi.y-lo.y)/2+(.12 if mode=='items' else .55); pl=pmesh([(-4000,y*100,-4000),(4000,y*100,-4000),(4000,y*100,4000),(-4000,y*100,4000)],[(0,1,2,3)],'pl',M('white')); pl.is_shadow_catcher=True
+    bpy.context.view_layer.update(); lo,hi=bounds(P); w=max(hi.x-lo.x,(hi.z-lo.z)*1.0); k={'grinder':3.5,'hammer':3.5,'chainsaw':3.35,'jigsaw':2.85,'sander':2.8}.get(n,3.0)/w if mode=='cards' else 3.0/w; P.scale=(k,)*3; bpy.context.view_layer.update(); lo,hi=bounds(P); P.location=-(lo+hi)/2; P.location.y=0
+    y=(hi.y-lo.y)/2+(.05 if mode=='items' else .18); pl=pmesh([(-4000,y*100,-4000),(4000,y*100,-4000),(4000,y*100,4000),(-4000,y*100,4000)],[(0,1,2,3)],'pl',M('white')); pl.is_shadow_catcher=True
     cam((0,-12.2,0),(0,0,0),110); shot(f'{OUT}/{mode}_{n}.png'); print('OK',n,flush=True)
