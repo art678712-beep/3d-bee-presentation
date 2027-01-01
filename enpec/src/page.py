@@ -5,7 +5,7 @@ ICON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d
 call=lambda cls='':f'<a class="call {cls}" href="tel:{PHONES[0][0]}">{ICON}<span>Call us</span></a>'
 T=[
  dict(id='driver',name='Screwdriver',full='Impact screwdriver, 18 V',lead='Drives long screws into solid timber. The bit stays in the screw.',
-  st=[('Front','The bit holder is open to you. Pull the collar, swap the bit, let go.'),('Side','About 160 mm long without the bit. It fits between joists.'),('Top','Narrow body. You see the screw, not the tool.'),('Back','Rubber on the back and grip. Lay it down and it stays put.'),('In the case','The case is cut to shape. If something is missing, you see blue.')],
+  st=[('Front','Pull the collar, swap the bit, let go. No key needed.'),('Side','About 160 mm long without the bit. It fits between joists.'),('Top','Narrow body. You see the screw, not the tool.'),('Back','Rubber on the back and grip. Lay it down and it stays put.'),('In the case','The case is cut to shape. If something is missing, you see blue.')],
   zoom=[('chuck','Quick bit holder','Takes any 1/4 inch hex bit.'),('light','Work light','Shines on the screw when you pull the trigger.'),('grip','Speed trigger','Press lightly to start the screw. Press fully to drive it.')],
   use=['Decking and roof battens','Timber frames','Kitchen units','Drywall on metal studs'],
   kit=[('battery2','2 batteries','18 V, 2.0 Ah. One works, one charges'),('charger','Charger','Full battery in 30 min'),('pbits','8 bits','50 mm: PH, PZ and TX'),('holder','Magnetic holder','Keeps the screw on the bit'),('clip','Belt clip','Fits left or right')],
@@ -41,11 +41,11 @@ def tool(t,k):
 <section class="tool{' flip' if k%2 else ''}" id="{t['id']}" aria-labelledby="{t['id']}-h">
   <div class="track" data-tool="{t['id']}"><div class="scene">
     <div class="view"><img src="img/{t['id']}/00.webp" width="860" height="860" alt="{e(t['full'])}, three-quarter view"{' loading="lazy"' if k else ''}><canvas width="860" height="860" aria-hidden="true"></canvas></div>
-    <div class="say"><h2 id="{t['id']}-h">{n}</h2><div class="cap"><p data-i="0">{e(t['lead'])}</p>{steps}</div>
+    <div class="say"><h2 id="{t['id']}-h">{n}</h2><div class="cap" aria-live="polite"><p data-i="0" class="on">{e(t['lead'])}</p>{steps}</div>
       <div class="tabs" role="group" aria-label="{n}: choose a view">{tabs}</div></div>
   </div></div>
   <div class="wrap">
-    <ul class="zoom">{''.join(f'<li><img src="img/close-{t["id"]}-{a}.webp" width="900" height="675" alt="{e(b)}" loading="lazy"><b>{e(b)}</b><span>{e(c)}</span></li>' for a,b,c in t['zoom'])}</ul>
+    <ul class="zoom" tabindex="0" aria-label="{n}: details">{''.join(f'<li><img src="img/close-{t["id"]}-{a}.webp" width="900" height="675" alt="{e(b)}" loading="lazy"><b>{e(b)}</b><span>{e(c)}</span></li>' for a,b,c in t['zoom'])}</ul>
     <div class="box"><div class="head"><h3>In the case with the {n.lower()}</h3><p>Open it and start working.</p></div><ul class="items">{''.join(item(*i) for i in t['kit'])}</ul></div>
     <div class="box sep"><div class="head"><h3>Sold separately</h3><p>Add only what your job needs.</p></div><ul class="items">{''.join(item(*i) for i in t['sep'])}</ul></div>
     <div class="facts">
@@ -81,7 +81,7 @@ page=f'''<!DOCTYPE html>
 </section>
 {''.join(tool(t,k) for k,t in enumerate(T))}
 <section class="more wrap" id="more" aria-labelledby="more-h">
-  <div class="head"><h2 id="more-h">Seven more tools</h2><p>Same blue, same grip. <i>Sample specs</i></p></div>
+  <div class="head"><h2 id="more-h">Seven more tools</h2><p>Five of them run on the same 18&nbsp;V battery as the drill. <i>Sample specs</i></p></div>
   <ul class="grid">{''.join(f'<li class="{w}"><img src="img/card-{i}.webp" width="700" height="700" alt="Enpec {n.lower()}" loading="lazy"><h3>{e(n)}</h3><p>{"<br>".join(e(x) for x in s)}</p></li>' for i,n,s,w in MORE)}</ul>
 </section>
 <section class="trust" aria-labelledby="trust-h"><div class="wrap">
@@ -96,7 +96,7 @@ page=f'''<!DOCTYPE html>
 <section class="end" id="call" aria-labelledby="end-h"><div class="wrap"><h2 id="end-h">Want more? Call us</h2><p>Say what you build. We will tell you which tool fits and what it costs.</p>{nums('big')}</div></section>
 </main>
 <footer class="wrap"><span class="logo">Enpec</span><p>Sample site. The tools are 3D pictures and the specs are examples until Enpec confirms them.</p></footer>
-<div class="bar">{call()}</div>
+<aside class="bar" aria-label="Call Enpec">{call()}</aside>
 <script src="js/site.js"></script>
 </body>
 </html>'''

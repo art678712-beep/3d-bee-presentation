@@ -1,0 +1,59 @@
+{
+ "client": "Enpec, power tools, Europe",
+ "audience": "Owner or foreman of a small building crew. Fears: the kit is incomplete, the tool is too weak for the job, nobody answers after the sale",
+ "moment": "The tool turns to show every side, then drops into its case next to the batteries, charger and bits",
+ "headline_from": "The words people type when they look for this: power tools for builders",
+ "north_star": {
+  "action": "Call us",
+  "match": [
+   "call us",
+   "tel:"
+  ]
+ },
+ "references": [
+  {
+   "what": "composition and motion (main)",
+   "src": "ref/V35-wheels-site.jpg",
+   "take": "one object turns and comes apart with the scroll, lots of plain ground, one type family"
+  },
+  {
+   "what": "product facts",
+   "src": "https://www.festool.com/@574695",
+   "take": "360 view, scope of delivery item by item, spec table. The site was not reachable from this session, so only the structure named in the brief was used"
+  },
+  {
+   "what": "mood",
+   "src": "ref/NASTROENIE.md",
+   "take": "a real place and morning light on the first screen; page colours come from that picture"
+  }
+ ],
+ "fonts": [
+  "Sofia Sans Semi Condensed"
+ ],
+ "colors": {
+  "main": "#17191c",
+  "accent": "#1842b4",
+  "spare": "#d9b98c"
+ },
+ "sizes": [
+  16,
+  20,
+  28,
+  40,
+  56,
+  96
+ ],
+ "space": [
+  4,
+  8,
+  12,
+  16,
+  24,
+  32,
+  48,
+  64,
+  96,
+  128
+ ],
+ "photos": "свои"
+}

@@ -15,7 +15,7 @@ const scenes=[...document.querySelectorAll('.track')].map(el=>{
   S.say=i=>{ if(i===S.step)return; S.step=i; caps.forEach(p=>p.classList.toggle('on',+p.dataset.i===i)); tabs.forEach(t=>{const on=+t.dataset.i===i; t.classList.toggle('on',on); t.setAttribute('aria-pressed',on); if(on&&innerWidth<900){const w=t.parentElement; w.scrollTo({left:t.offsetLeft-(w.clientWidth-t.offsetWidth)/2,behavior:'smooth'})}}) };
   S.read=()=>{ if(calm)return; const r=el.getBoundingClientRect(), p=clamp(-r.top/(r.height-innerHeight),0,1); let k=0; while(k<AT.length-2&&p>AT[k+1])k++;
     // each view holds for a moment, then turns to the next one
-    const u=clamp(((p-AT[k])/(AT[k+1]-AT[k])-.16)/.68,0,1); S.goal=STOPS[k]+(STOPS[k+1]-STOPS[k])*(k<4?ease(u):u); S.say(u>.5?k+1:k) };
+    const u=clamp(((p-AT[k])/(AT[k+1]-AT[k])-.16)/.68,0,1); S.goal=STOPS[k]+(STOPS[k+1]-STOPS[k])*(k<4?ease(u):u); S.say(u>(k<4?.5:.3)?k+1:k) };
   tabs.forEach(t=>t.addEventListener('click',()=>{ const i=+t.dataset.i; S.load(); if(calm){S.cur=S.goal=STOPS[i]; S.say(i); S.draw(); return} const y=el.getBoundingClientRect().top+scrollY; scrollTo({top:y+AT[i]*(el.offsetHeight-innerHeight),behavior:'smooth'}) }));
   S.say(0); return S });
 let busy=false;

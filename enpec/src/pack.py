@@ -9,12 +9,12 @@ def flat(p,bg,feather=False,crop=None):
     b=np.array(bg,np.float32)/255; im=Image.fromarray(((a[...,:3]*al+b*(1-al))*255+.5).astype(np.uint8)); return im.crop(crop) if crop else im
 def save(im,n,q): os.makedirs(os.path.dirname(f'{OUT}/{n}'),exist_ok=True); im.save(f'{OUT}/{n}.webp',quality=q,method=6)
 J=[]
-for p in glob.glob(f'{seq}/*/*.png'): J.append(lambda p=p:save(flat(p,WALL,True),p.split('/')[-2]+'/'+os.path.basename(p)[:-4],74))
+for p in glob.glob(f'{seq}/*/*.png'): J.append(lambda p=p:save(flat(p,WALL,True),p.split('/')[-2]+'/'+os.path.basename(p)[:-4],82))
 for p in glob.glob(f'{still}/*.png'):
-    k,r=os.path.basename(p)[:-4].split('_',1); J.append(lambda p=p,k=k,r=r:save(flat(p,SHEET),{'cards':'card-','close':'close-','items':'item-'}[k]+r.replace('_','-'),80))
+    k,r=os.path.basename(p)[:-4].split('_',1); J.append(lambda p=p,k=k,r=r:save(flat(p,SHEET),{'cards':'card-','close':'close-','items':'item-'}[k]+r.replace('_','-'),84))
 for n in('hero-w','hero-p'):
     p=f'{hero}/{n}.png'
-    if os.path.exists(p): J.append(lambda p=p,n=n:save(Image.open(p).convert('RGB'),n,80))
+    if os.path.exists(p): J.append(lambda p=p,n=n:save(Image.open(p).convert('RGB'),n,84))
 list(ThreadPoolExecutor(4).map(lambda f:f(),J)); i=Image.new('RGB',(64,64),(0x18,0x42,0xb4)); d=ImageDraw.Draw(i)
 for y,w in((14,36),(28,28),(42,36)): d.rounded_rectangle((14,y,14+w,y+8),2,fill='white')
 i.save(f'{OUT}/icon.png'); print(len(J),'files')
