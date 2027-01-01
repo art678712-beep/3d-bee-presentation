@@ -1,0 +1,58 @@
+{
+ "client": "Enpec, power tools, Europe",
+ "audience": "Owner or foreman of a small building crew. Fears: the kit is incomplete, the tool is too weak for the job, nobody answers after the sale",
+ "moment": "One black tool fills the screen and every side of it is one tap away",
+ "headline_from": "The words people type when they look for this: power tools for builders",
+ "north_star": {
+  "action": "Call us",
+  "match": [
+   "call us",
+   "tel:"
+  ]
+ },
+ "references": [
+  {
+   "what": "composition and order (main)",
+   "src": "ref/ref-komp.png",
+   "take": "full-width photo, tool takes half of the frame, one bright colour for the button only"
+  },
+  {
+   "what": "phone",
+   "src": "ref/ref-tel.png",
+   "take": "20 px margins, 32 px heavy headings, one photo per thought, call bar fixed at the bottom"
+  },
+  {
+   "what": "product pages",
+   "src": "https://hototools.com/products/16v-brushless-drill-tool-kit",
+   "take": "order of screens: tool, set, work, details, what is in the box"
+  }
+ ],
+ "fonts": [
+  "DM Sans"
+ ],
+ "colors": {
+  "main": "#1c1c1c",
+  "accent": "#ff6a13"
+ },
+ "sizes": [
+  16,
+  18,
+  24,
+  32,
+  48,
+  72
+ ],
+ "space": [
+  4,
+  8,
+  12,
+  16,
+  24,
+  32,
+  48,
+  64,
+  96,
+  128
+ ],
+ "photos": "свои"
+}
