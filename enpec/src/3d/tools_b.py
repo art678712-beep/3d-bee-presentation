@@ -39,7 +39,7 @@ def saw(name='saw'):
     up=smax(g.cyl('y',(0,0,0),93,-15,17,5),-16-g.Z-g.X*.05,3); port=g.cap((-70,1,46),(-112,1,30),15,14.5); up=smin(up,port,8); up=smax(up,-g.cap((-100,1,35),(-140,1,18),11.5,11.5),1)
     up=smax(up,-g.cyl('y',(0,0,0),86.5,-8,30,3),1); win=smax(g.cyl('y',(0,0,0),30,-30,-5,2),0*g.X-9,1); up=smax(up,-win,2); rib=np.maximum(np.abs(np.sqrt(g.X**2+g.Z**2)-70)-1.1,np.abs(g.Y+15)-1.2); up=np.minimum(up,smax(rib,-10-g.Z,1))
     smesh(g,up,'guard',printed('cast',[('Enpec',0,51,16,900),('165 mm',-46,14,6.5,700),('5 000 rpm',47,14,6.5,700)],(-95,-20,95,95),'guard'),R)
-    gg=Grid((-96,96),(-12,16),(-96,30),.6); an=smax(smax(gg.cyl('y',(0,0,0),88.4,-9,11,2.5),-gg.cyl('y',(0,0,0),84.6,-6,8,1),.8),58-np.sqrt(gg.X**2+gg.Z**2),1.5); ang=np.arctan2(gg.Z,gg.X); an=np.maximum(an,np.maximum(np.sqrt(gg.X**2+gg.Z**2)*np.sin(np.clip(ang+math.radians(24),-1.5,1.5)),-30+0*gg.X)); smesh(gg,smax(an,gg.Z-4,1),'lower',M('alu'),R)
+    gg=Grid((-96,96),(-12,16),(-96,30),.6); an=smax(smax(gg.cyl('y',(0,0,0),88.4,-9,11,2.5),-gg.cyl('y',(0,0,0),84.6,-6,8,1),.8),58-np.sqrt(gg.X**2+gg.Z**2),1.5); an=smax(an,gg.X*.90-gg.Z*.44,2); smesh(gg,smax(an,gg.Z-4,1),'lower',M('alu'),R)
     lathe([(-12,4),(-12,3)],'x',M('steel'),R,'y',(0,0,0),12)
     sawblade(R); lathe([(-9,5),(-9,14),(-8,15.5),(-2,17),(2,17)],'flange',M('steel'),R,'y'); lathe([(-14,7.4),(-13.4,8.1),(-9,8.1)],'bolt',M('black'),R,'y',seg=6); lathe([(-14.4,3.4),(-13.6,3.4)],'bolth',M('hole'),R,'y',seg=6)
     # base plate with blade slot

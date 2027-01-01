@@ -27,7 +27,7 @@ def drivers(n=8): return [(lambda B,i=i:hexbit(B,-25,50,m='steel' if i%3 else 'b
 def holder():
     R=empty('holder'); lathe([(-30,3),(-30,3.67),(-8,3.67),(-7,3)],'h',M('steel'),R,'x',seg=6); lathe([(-9,4),(-8,6.4),(26,6.4),(27.5,5.6),(27.5,3.4)],'h2',M('black'),R); lathe([(4,6.6),(5,7),(12,7),(13,6.6)],'h3',M('blue'),R); hexbit(R,18,34); return R
 def clip():
-    R=empty('clip'); plate(ch([(-9,-34),(9,-34),(9,34),(-9,34)],1),-2,0,'c',M('black'),R,'xz',.4,[circ(2.4,20,(0,24))[::-1]]); plate(ch([(-9,-34),(9,-34),(9,-22),(-9,-22)],1),-9,0,'c2',M('black'),R,'xz',.4); return R
+    R=empty('clip'); plate(ch([(-9,-34),(9,-34),(9,34),(-9,34)],1),-2,0,'c',M('alu'),R,'xz',.4,[circ(2.4,20,(0,24))[::-1]]); plate(ch([(-9,-34),(9,-34),(9,-22),(-9,-22)],1),-9,0,'c2',M('alu'),R,'xz',.4); return R
 def side(): 
     R=empty('side'); sidehandle(R,(0,0,0),'z',-1); lathe([(-9,28),(-9,33),(9,33),(9,28)],'rg',M('dark'),R,'y',(0,0,30),72); lathe([(-8.8,28.2),(8.8,28.2)],'rgi',M('hole'),R,'y',(0,0,30),72); return R
 def rod(L=150):

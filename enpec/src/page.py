@@ -46,7 +46,7 @@ def tool(t,k):
   </div></div>
   <div class="wrap">
     <ul class="zoom" tabindex="0" aria-label="{n}: details">{''.join(f'<li><img src="img/close-{t["id"]}-{a}.webp" width="900" height="675" alt="{e(b)}" loading="lazy"><b>{e(b)}</b><span>{e(c)}</span></li>' for a,b,c in t['zoom'])}</ul>
-    <div class="box"><div class="head"><h3>In the case with the {n.lower()}</h3><p>Open it and start working.</p></div><ul class="items">{''.join(item(*i) for i in t['kit'])}</ul></div>
+    <div class="box"><div class="head"><h3>In the case with the {n.lower()}</h3><p>Open it and start working. <i>Sample kit</i></p></div><ul class="items">{''.join(item(*i) for i in t['kit'])}</ul></div>
     <div class="box sep"><div class="head"><h3>Sold separately</h3><p>Add only what your job needs.</p></div><ul class="items">{''.join(item(*i) for i in t['sep'])}</ul></div>
     <div class="facts">
       <div class="use"><h3>Good for</h3><ul>{''.join(f'<li>{e(u)}</li>' for u in t['use'])}</ul>
