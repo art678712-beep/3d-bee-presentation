@@ -13,12 +13,12 @@ const REL={cotton:[90,9,.9,.9,.20],linen:[46,0,.35,.75,.07],wool:[40,0,1.2,.30,.
 // яркость петель подогнана к футболке измерением на кадре, иначе виден стык
 const GAIN={cotton:[2.68,2.09,1.58],linen:[2.2,1.77,1.41],wool:[2.05,1.73,1.45],silk:[2.55,1.94,1.41],viscose:[2.7,2.17,1.66],polyester:[2.83,2.08,1.5]};
 export const FAB={
-  cotton:{abs:1,col:'#efe9dd',bg:'#15130f',rough:.9,sheen:.5,nrm:1,rep:1,fuzz:1,slub:.25,spec:.16,gl:10,fib:'#e9ddc4',rim:.55,r:.0085,clear:0},
-  linen:{abs:1,col:'#d9d6c8',bg:'#10151a',rough:.82,sheen:.15,nrm:1.5,rep:.82,fuzz:.45,slub:1,spec:.42,gl:26,fib:'#d8cfae',rim:.5,r:.0095,clear:0},
-  wool:{abs:0,col:'#ebdcc0',bg:'#17120b',rough:1,sheen:1,nrm:2.1,rep:.55,fuzz:2.2,slub:.4,spec:.2,gl:14,fib:'#ecd3a4',rim:.7,r:.0098,clear:0},
-  silk:{abs:0.8,col:'#ece4de',bg:'#131216',rough:.33,sheen:.1,nrm:.30,rep:1.35,fuzz:0,slub:.05,spec:1.15,gl:70,fib:'#efe3da',rim:.6,r:.0062,clear:.35},
-  viscose:{abs:1,col:'#eae2d6',bg:'#150f0a',rough:.58,sheen:.35,nrm:.62,rep:1.15,fuzz:.25,slub:.1,spec:.6,gl:38,fib:'#e6c9a4',rim:.5,r:.0078,clear:.05},
-  polyester:{abs:0,col:'#eef1f3',bg:'#08131a',rough:.46,sheen:.05,nrm:.75,rep:1.2,fuzz:0,slub:0,spec:.9,gl:90,fib:'#cfe4ee',rim:.75,r:.0076,clear:.12},
+  cotton:{rl:'#ffe2b0',abs:1,col:'#efe9dd',bg:'#1a140b',rough:.9,sheen:.5,nrm:1,rep:1,fuzz:1,slub:.25,spec:.16,gl:10,fib:'#e9ddc4',rim:.55,r:.0085,clear:0},
+  linen:{rl:'#8cc8ff',abs:1,col:'#d9d6c8',bg:'#0d2338',rough:.82,sheen:.15,nrm:1.5,rep:.82,fuzz:.45,slub:1,spec:.42,gl:26,fib:'#d8cfae',rim:.5,r:.0095,clear:0},
+  wool:{rl:'#ffb45c',abs:0,col:'#ebdcc0',bg:'#33200b',rough:1,sheen:1,nrm:2.1,rep:.55,fuzz:2.2,slub:.4,spec:.2,gl:14,fib:'#ecd3a4',rim:.7,r:.0098,clear:0},
+  silk:{rl:'#e58bff',abs:0.8,col:'#ece4de',bg:'#2a1233',rough:.33,sheen:.1,nrm:.30,rep:1.35,fuzz:0,slub:.05,spec:1.15,gl:70,fib:'#efe3da',rim:.6,r:.0062,clear:.35},
+  viscose:{rl:'#ff9a5a',abs:1,col:'#eae2d6',bg:'#3a170b',rough:.58,sheen:.35,nrm:.62,rep:1.15,fuzz:.25,slub:.1,spec:.6,gl:38,fib:'#e6c9a4',rim:.5,r:.0078,clear:.05},
+  polyester:{rl:'#4fe3ff',abs:0,col:'#eef1f3',bg:'#032b34',rough:.46,sheen:.05,nrm:.75,rep:1.2,fuzz:0,slub:0,spec:.9,gl:90,fib:'#cfe4ee',rim:.75,r:.0076,clear:.12},
 };
 
 const VS=`attribute vec3 aT;attribute float aO;varying vec3 vN,vT,vV,vP;varying vec2 vU;varying float vO,vC;
@@ -82,7 +82,7 @@ export class World{
     const r=this.r=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',logarithmicDepthBuffer:false});
     r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.12;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;r.shadowMap.autoUpdate=false;
     this.sc=new T.Scene();this.bg=new T.Color('#0d0c0b');this.sc.background=this.bg;this.cam=new T.PerspectiveCamera(27,1,1,5000);
-    this.s={t:0,fab:'cotton',solo:0,yaw:0,pitch:0,sx:0,sy:0,zoom:1,spin:0,beam:0,body:0,lx:0,ly:0,foc:0,wet:0,wr:0,heat:0,size:1,time:0};
+    this.s={t:0,fab:'cotton',solo:0,yaw:0,pitch:0,sx:0,sy:0,zoom:1,spin:0,beam:0,body:0,lx:0,ly:0,foc:0,wet:0,wr:0,heat:0,size:1,time:0,roll:0};
     this.cache={};this.K=new T.Vector3(-.42,.78,.46).normalize();this.K2=new T.Vector3(.86,-.12,.34).normalize();this.ready=this.load()}
   mat(defs,o={}){return new T.ShaderMaterial({defines:defs,vertexShader:VS,fragmentShader:FS,side:T.DoubleSide,uniforms:{uCol:{value:new T.Color('#eee')},uBg:{value:this.bg},uK:{value:new T.Vector3()},uK2:{value:new T.Vector3()},uSpec:{value:.3},uGl:{value:20},uRim:{value:.5},uFade:{value:1},uF0:{value:1e5},uF1:{value:2e5},uMic:{value:.7},uDim:{value:1},uIrr:{value:.3},uShr:{value:0},uEdge:{value:1},uCut:{value:0},uFib:{value:new T.Vector4(60,0,1,0)},uSpk:{value:0},uSem:{value:0},uGain:{value:new T.Vector3(1,1,1)},...o}})}
   async load(){const r=this.r,sc=this.sc;
@@ -144,7 +144,7 @@ vec3 pertb(vec3 N,vec3 P,vec2 uv,vec2 d){vec3 q0=dFdx(P),q1=dFdy(P);vec2 s0=dFdx
  diffuseColor.rgb*=mix(1.,.52+.62*tl.b,clamp(uNr,0.,1.)*.75);
  // строчка: две линии у низа и рукавов
  float hd=vI.r*60.,l=min(abs(hd-19.),abs(hd-23.5));stc=0.;if(uRib<.5&&vI.r<.9){float ds=step(.28,fract((vQ.x*.8+vQ.y)*330.));stc=(1.-smoothstep(.25,.9,l))*ds;diffuseColor.rgb*=1.-.34*(1.-smoothstep(.5,2.2,l));diffuseColor.rgb*=1.+stc*.35;}
- if(uRib>.5){float rb=sin(vQ.x*2600.);diffuseColor.rgb*=.90+.10*rb;}
+ if(uRib>.5){float rk=1.-smoothstep(.5,2.2,fwidth(vQ.x*2600.));float rb=sin(vQ.x*2600.)*rk;diffuseColor.rgb*=.90+.10*rb;}
  // пот: расходится пятном от груди и подмышек либо стоит каплями
  wm=0.;bdh=0.;bdn=vec2(0.);
  if(uWet>.001){vec2 o=vO0.xy;float n=nn(o*.021)*.55+nn(o*.06)*.3;float d1=length((o-vec2(0.,-150.))/vec2(92.-.12*(o.y+150.)*-1.,205.)),d2=length((vec2(abs(o.x),o.y)-vec2(232.,-205.))/vec2(64.,120.));float q=min(d1,d2)+n*.55-.24;
@@ -155,7 +155,7 @@ vec3 pertb(vec3 N,vec3 P,vec2 uv,vec2 d){vec3 q0=dFdx(P),q1=dFdy(P);vec2 s0=dFdx
  if(abs(uHeat)>.001){float n=nn(vO0.xy*.011)*.55+.45*smoothstep(-740.,-60.,vO0.y);vec3 hot=mix(vec3(.30,.01,.08),mix(vec3(.95,.16,.02),vec3(1.,.66,.14),smoothstep(.5,.95,n)),smoothstep(.12,.55,n)),cold=mix(vec3(.01,.05,.26),mix(vec3(.02,.26,.72),vec3(.28,.78,.95),smoothstep(.55,1.,n)),smoothstep(.12,.6,n));diffuseColor.rgb=mix(diffuseColor.rgb,uHeat>0.?hot:cold,abs(uHeat)*.86);}
  diffuseColor.rgb*=mix(.30,1.,smoothstep(0.,.95,ao));`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
- {vec2 d=(tl.rg*2.-1.)*uNr*.9;if(uRib>.5)d=vec2(cos(vQ.x*2600.)*.55,0.);
+ {vec2 d=(tl.rg*2.-1.)*uNr*.9;if(uRib>.5)d=vec2(cos(vQ.x*2600.)*.55*(1.-smoothstep(.5,2.2,fwidth(vQ.x*2600.))),0.);
   // мелкая живая неровность полотна
   float e=.0035;vec2 q=vQ*vec2(46.,38.);float n0=nn(q)+.5*nn(q*2.3);vec2 gr=vec2(nn(q+vec2(.22,0.))+.5*nn((q+vec2(.22,0.))*2.3)-n0,nn(q+vec2(0.,.22))+.5*nn((q+vec2(0.,.22))*2.3)-n0);
   d-=gr*(.055+uSlub*.10);
@@ -171,7 +171,7 @@ vec3 pertb(vec3 N,vec3 P,vec2 uv,vec2 d){vec3 q0=dFdx(P),q1=dFdy(P);vec2 s0=dFdx
       const sg0=bundleGeometry(k,{n:q?40:k==='silk'?96:80,ns:q?40:60,na:3,r:F.r*1.12,loose:Math.min(1.2,F.fuzz*.6),shell:1,span:Math.PI*2}),sh=new T.InstancedMesh(sg0,this.shMat,q?8:14);{let i=0;const M=new T.Matrix4();for(let y=-2;y<=2;y++)for(let x=-1;x<=1;x++)if((x||y)&&i<(q?8:14)&&(!q||Math.abs(y)<2))sh.setMatrixAt(i++,M.makeTranslation(x*KNIT.w,y*KNIT.c,0))}
       const b=new T.Mesh(bundleGeometry(k,{n:q?60:k==='silk'?130:96,ns:q?90:150,na:q?5:7,r:F.r,loose:Math.min(1.6,F.fuzz+.15)}),this.bunMat);
       const h=new T.Mesh(heroGeometry(k,{r:F.r,ns:k==='wool'?(q?800:1300):q?480:900,na:k==='wool'?(q?40:64):q?32:48,len:k==='wool'?22:30,sink:7.5,seed:3}),this.heroMat);
-      const side=new T.Group(),sg=heroGeometry(k,{r:F.r,ns:q?150:240,na:q?20:28,len:24,seed:8});const put=(x,y,z,rz,ry)=>{const m=new T.Mesh(sg,this.sideMat);m.position.set(x,y,z).multiplyScalar(F.r);m.rotation.set(0,ry,rz);side.add(m)};
+      const side=new T.Group(),sg=heroGeometry(k,{r:F.r,ns:q?150:240,na:q?20:28,len:44,seed:8});const put=(x,y,z,rz,ry)=>{const m=new T.Mesh(sg,this.sideMat);m.position.set(x,y,z).multiplyScalar(F.r);m.rotation.set(0,ry,rz);side.add(m)};
       put(6,3.4,-9,.95,.25);put(-7,-2.6,-13,-.62,-.3);put(1,-5,-19,.25,.35);
       const fz=F.fuzz?new T.Mesh(fuzzGeometry(k,{n:Math.round((q?140:330)*Math.min(1.6,F.fuzz)),r:F.r*.8,len:k==='wool'?1.5:.95}),this.knitFuzzMat||(this.knitFuzzMat=this.mat({}))):null;
       for(const m of[b,h,fz,sh])if(m)m.frustumCulled=false;side.traverse(m=>m.frustumCulled=false);this.cache[k]={b,h,side,fz,sh}}}
@@ -199,7 +199,7 @@ vec3 pertb(vec3 N,vec3 P,vec2 uv,vec2 d){vec3 q0=dFdx(P),q1=dFdy(P);vec2 s0=dFdx
     // издалека смотрим прямо на футболку, вблизи по нормали ткани
     const q=new T.Quaternion().slerp(Qf,far);
     // вблизи волокна вращаем вокруг его оси
-    const roll=mix(0,this.ang-(asp<.95?-1.2:-.20),sm(.8,.07,h)*1);const qr=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),roll*sm(1,.08,h));q.multiply(qr);
+    const roll=mix(0,this.ang-(asp<.95?-1.2:-.20),sm(.8,.07,h)*1);const qr=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),(roll+s.roll)*sm(1,.08,h));q.multiply(qr);
     dir.applyQuaternion(q);const up=new T.Vector3(0,1,0).applyQuaternion(q);
     const tg=this.center.clone().multiplyScalar(Math.pow(sm(14,880,heightAt(t)),1.25)*(1));if(s.body)tg.y+=s.body;
     const end=sm(3,.1,h);tg.addScaledVector(new T.Vector3(0,0,F.r*1.25).applyQuaternion(Qf),end);
@@ -218,7 +218,7 @@ vec3 pertb(vec3 N,vec3 P,vec2 uv,vec2 d){vec3 q0=dFdx(P),q1=dFdy(P);vec2 s0=dFdx
       const k=new T.Vector3(-.54,.49,.69).lerp(this.K,sm(5,1.5,h)).normalize(),k2=this.K2.clone();if(s.solo>0&&ql){/* свет стоит на месте, крутится волокно */m.uniforms.uK.value.copy(k);m.uniforms.uK2.value.copy(k2)}else{k.transformDirection(V);k2.transformDirection(V);const e=sm(1.2,.12,h);m.uniforms.uK.value.copy(k).lerp(this.K,e).normalize();m.uniforms.uK2.value.copy(k2).lerp(this.K2,e).normalize()}}
     {const e=sm(5,2,h),g=this.gain||GAIN[s.fab];for(const m of[this.knitMat,this.knitFuzzMat])if(m)m.uniforms.uGain.value.set(mix(g[0],1,e),mix(g[1],1,e),mix(g[2],1,e))}
     // футболка: луч
-    const b=s.beam;this.key.intensity=4.1*b;this.rim.intensity=1.7*(.25+.75*b);this.back.intensity=1.1*(.3+.7*b);for(const m of[this.shirtMat,this.collarMat])m.envMapIntensity=.05+.26*b;
+    const b=s.beam;this.key.intensity=4.1*b;this.rim.color.set(F.rl);this.rim.intensity=(s.fab==='cotton'?1.7:3)*(.25+.75*b);this.back.intensity=1.1*(.3+.7*b);for(const m of[this.shirtMat,this.collarMat])m.envMapIntensity=.05+.26*b;
     {const u=this.su;u.uWet.value=s.wet;u.uWr.value=s.wr;u.uHeat.value=s.heat;u.uAbs.value=F.abs;this.shirt.scale.setScalar(s.size);
      const K=this.key,C=this.center,f=s.foc;K.position.set(-900-s.lx*260,820,1150).add(C);K.target.position.set(s.lx*190,60-s.ly*230,0).multiplyScalar(f).add(C);K.target.updateMatrixWorld();K.angle=mix(.34,.155,f);K.penumbra=mix(.55,.9,f);this.key.intensity*=1-f*.38;this.rim.intensity*=1+f*.5;if(f>0)for(const m of[this.shirtMat,this.collarMat])m.envMapIntensity*=1-f*.55;
      const k=[s.lx,s.ly,f,s.size].map(x=>x.toFixed(3)).join();if(k!==this.lk){this.lk=k;this.shadowDirty=true}
