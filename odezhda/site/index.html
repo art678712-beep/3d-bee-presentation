@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Что мы носим</title>
+<meta name="description" content="Лети внутрь своей футболки и узнай шесть тканей: хлопок, лён, шерсть, шёлк, вискоза, полиэстер.">
+<meta name="theme-color" content="#15130f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M11 4 3 9l3 6 3-1v14h14V14l3 1 3-6-8-5c-1 3-9 3-10 0z' fill='%23efe9dd'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/font/alumni-sans-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/font/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="gl" aria-hidden="true"></canvas><div id="still" aria-hidden="true"></div>
+<main id="deck" aria-live="polite"></main>
+<header id="bar"><button id="menuB" class="ui" aria-haspopup="dialog"><i class="mi" aria-hidden="true"></i><span id="chap">Начало</span></button><button id="snd" class="ui" aria-pressed="false">Включить звук</button></header>
+<nav id="thread" aria-label="Главы"></nav>
+<div id="nav"><button id="prev" class="arr" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button id="next" class="arr main" aria-label="Дальше"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+<div id="veil"></div>
+<aside id="menu" role="dialog" aria-modal="true" aria-label="Главы" hidden></aside>
+<aside id="sheet" role="dialog" aria-modal="true" aria-label="Источник" hidden></aside>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#efe9dd">Включи JavaScript, чтобы посмотреть презентацию.</p></noscript>
+<script type="module" src="app.js"></script>
+</body></html>
